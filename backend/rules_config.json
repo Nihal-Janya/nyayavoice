@@ -1,0 +1,257 @@
+{
+  "version": "1.0.0",
+  "supported_languages": ["en", "hi", "kn", "ta", "te", "ml"],
+  "statutory_tracks": ["BNSS_EFIR", "POSH", "RAGGING"],
+  "complaint_statuses": [
+    "DRAFT_UNSIGNED",
+    "REGISTERED",
+    "PRELIM_ENQUIRY_14D",
+    "ESCALATED_L2",
+    "ESCALATED_SP",
+    "SIGNATURE_EXPIRED",
+    "RESOLVED"
+  ],
+  "tracks": {
+    "RAGGING": {
+      "statute": "UGC Regulations on Curbing the Menace of Ragging in Higher Educational Institutions, 2009",
+      "sections": [
+        "UGC Reg. 3 (What constitutes Ragging)",
+        "UGC Reg. 6.3 (Anti-Ragging Squad & 24h FIR mandate)",
+        "UGC Reg. 7 (Action to be taken by Head of Institution)",
+        "UGC Reg. 9 (Administrative Punishments)"
+      ],
+      "sla": {
+        "fir_registration_hours": 24,
+        "anti_ragging_squad_probe_hours": 24,
+        "arc_action_days": 7
+      },
+      "keywords": {
+        "ragging": 5.0,
+        "anti-ragging": 5.0,
+        "anti ragging": 5.0,
+        "fresher": 3.0,
+        "freshers": 3.0,
+        "senior": 2.0,
+        "seniors": 2.5,
+        "hostel": 2.0,
+        "warden": 2.0,
+        "dean": 1.5,
+        "campus": 1.5,
+        "college": 1.5,
+        "university": 1.5,
+        "dormitory": 2.0,
+        "mess": 1.5,
+        "introduction": 1.5,
+        "parade": 2.5,
+        "stripped": 3.0,
+        "forced to strip": 4.0,
+        "humiliate": 2.0,
+        "humiliated": 2.0,
+        "bullying": 2.0,
+        "junior": 1.5,
+        "juniors": 1.5,
+        "ugc": 3.0,
+        "रैगिंग": 5.0,
+        "हॉस्टल": 2.0,
+        "सीनियर": 2.0,
+        "फ्रेशर": 3.0,
+        "ರಾಗಿಂಗ್": 5.0,
+        "ಹಾಸ್ಟೆಲ್": 2.0,
+        "ரேகிங்": 5.0,
+        "விடுதி": 2.0,
+        "ర్యాగింగ్": 5.0,
+        "హాస్టల్": 2.0,
+        "റാഗിംഗ്": 5.0,
+        "ഹോസ്റ്റൽ": 2.0
+      },
+      "patterns": [
+        {
+          "id": "RAG_PAT_EXPLICIT",
+          "regex": "\\b(anti[- ]?ragging|ragging)\\b",
+          "weight": 6.0,
+          "description": "Explicit mention of ragging or anti-ragging"
+        },
+        {
+          "id": "RAG_PAT_SENIOR_HOSTEL",
+          "regex": "\\b(senior|seniors)\\b.{0,60}\\b(hostel|fresher|freshers|junior|juniors|college|campus|warden|dorm)\\b",
+          "weight": 4.5,
+          "description": "Seniors targeting freshers/juniors in hostel or campus"
+        },
+        {
+          "id": "RAG_PAT_HOSTEL_FORCE",
+          "regex": "\\b(hostel|campus|college)\\b.{0,60}\\b(forced|strip|slap|beat|extort|humiliate|parade|abused)\\b",
+          "weight": 4.0,
+          "description": "Coercion or abuse in hostel/campus setting"
+        }
+      ]
+    },
+    "POSH": {
+      "statute": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+      "sections": [
+        "POSH Sec. 2(n) (Definition of Sexual Harassment)",
+        "POSH Sec. 9 (Complaint of Sexual Harassment)",
+        "POSH Sec. 10 (Conciliation)",
+        "POSH Sec. 11 (Inquiry into Complaint - 90 days)",
+        "POSH Sec. 13 (Inquiry Report - 10d / Employer Action - 60d)",
+        "POSH Sec. 16 (Prohibition of Publication / Confidentiality)"
+      ],
+      "sla": {
+        "respondent_notice_days": 7,
+        "respondent_reply_days": 10,
+        "inquiry_completion_days": 90,
+        "report_submission_days": 10,
+        "employer_action_days": 60,
+        "complaint_limitation_days": 90
+      },
+      "keywords": {
+        "posh": 5.0,
+        "icc": 4.5,
+        "internal complaints committee": 5.0,
+        "sexual harassment": 5.0,
+        "quid pro quo": 4.5,
+        "hostile work environment": 4.5,
+        "workplace": 2.5,
+        "office": 2.0,
+        "manager": 2.0,
+        "supervisor": 2.0,
+        "boss": 2.0,
+        "colleague": 2.0,
+        "hr": 2.0,
+        "human resources": 2.5,
+        "unwelcome": 2.5,
+        "inappropriate touching": 4.0,
+        "groping": 3.5,
+        "sexual favour": 4.5,
+        "sexual favor": 4.5,
+        "sexual advances": 4.5,
+        "lewd": 3.0,
+        "sexually explicit": 4.0,
+        "promotion": 1.5,
+        "appraisal": 1.5,
+        "कार्यस्थल": 2.5,
+        "यौन उत्पीड़न": 5.0,
+        "बॉस": 2.0,
+        "ऑफिस": 2.0,
+        "ಕೆಲಸದ ಸ್ಥಳ": 2.5,
+        "ಲೈಂಗಿಕ ಕಿರುಕುಳ": 5.0,
+        "பணியிடம்": 2.5,
+        "பாலியல் தொல்லை": 5.0,
+        "పని ప్రదేశం": 2.5,
+        "లైంగిక వేధింపులు": 5.0,
+        "തൊഴിലിടം": 2.5,
+        "ലൈംഗിക പീഡനം": 5.0
+      },
+      "patterns": [
+        {
+          "id": "POSH_PAT_EXPLICIT",
+          "regex": "\\b(posh|internal\\s+complaints?\\s+committee|icc|sexual\\s+harassment|quid\\s+pro\\s+quo|hostile\\s+work\\s+environment)\\b",
+          "weight": 6.0,
+          "description": "Explicit POSH Act, ICC, or sexual harassment terminology"
+        },
+        {
+          "id": "POSH_PAT_WORKPLACE_HARASS",
+          "regex": "\\b(office|workplace|boss|manager|supervisor|colleague|hr|team\\s+lead)\\b.{0,80}\\b(harass|harassing|touch|touched|grop|advances|favour|favor|inappropriate|unwelcome|lewd|molest)\\b",
+          "weight": 5.0,
+          "description": "Workplace authority or colleague coupled with harassment conduct"
+        },
+        {
+          "id": "POSH_PAT_QUID_PRO_QUO",
+          "regex": "\\b(promotion|appraisal|salary|job|internship|contract)\\b.{0,60}\\b(sexual|favour|favor|sleep|hotel|compromise)\\b",
+          "weight": 4.5,
+          "description": "Quid pro quo demand tied to employment or career"
+        }
+      ]
+    },
+    "BNSS_EFIR": {
+      "statute": "Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) & Bharatiya Nyaya Sanhita, 2023 (BNS)",
+      "sections": [
+        "BNSS Sec. 173(1) (Zero FIR / Electronic Information)",
+        "BNSS Sec. 173(1)(ii) (72-Hour Informant Signature)",
+        "BNSS Sec. 173(1) Proviso (Woman Police Officer Recording)",
+        "BNSS Sec. 173(3) (14-Day DSP-Approved Preliminary Enquiry)",
+        "BNSS Sec. 173(4) (Escalation to Superintendent of Police)"
+      ],
+      "sla": {
+        "efir_signature_hours": 72,
+        "prelim_enquiry_days": 14,
+        "zero_fir_transfer_hours": 24,
+        "sp_escalation_trigger_hours": 24
+      },
+      "keywords": {
+        "fir": 4.0,
+        "e-fir": 4.5,
+        "efir": 4.5,
+        "zero fir": 5.0,
+        "police": 2.5,
+        "sho": 3.0,
+        "police station": 3.0,
+        "theft": 4.0,
+        "stolen": 4.0,
+        "robbery": 4.5,
+        "snatching": 4.0,
+        "chain snatching": 4.5,
+        "assault": 3.5,
+        "attacked": 3.5,
+        "knife": 3.5,
+        "weapon": 3.5,
+        "kidnap": 4.5,
+        "abduction": 4.5,
+        "murder": 5.0,
+        "fraud": 3.5,
+        "scam": 3.5,
+        "cybercrime": 4.0,
+        "cheating": 3.5,
+        "burglary": 4.0,
+        "extortion": 3.5,
+        "death threat": 4.0,
+        "threatened": 2.5,
+        "hit and run": 4.0,
+        "accident": 2.5,
+        "domestic violence": 4.0,
+        "dowry": 4.0,
+        "stalking": 3.0,
+        "rape": 4.5,
+        "molestation": 3.5,
+        "acid attack": 5.0,
+        "चोरी": 4.0,
+        "पुलिस": 3.0,
+        "एफआईआर": 4.5,
+        "हमला": 3.5,
+        "धोखाधड़ी": 3.5,
+        "ಕಳ್ಳತನ": 4.0,
+        "ಪೊಲೀಸ್": 3.0,
+        "திருட்டு": 4.0,
+        "காவல்துறை": 3.0,
+        "దొంగతనం": 4.0,
+        "పోలీస్": 3.0,
+        "മോഷണം": 4.0,
+        "പോലീസ്": 3.0
+      },
+      "patterns": [
+        {
+          "id": "BNSS_PAT_FIR",
+          "regex": "\\b(zero\\s*fir|e[- ]?fir|fir|police\\s+station|sho|superintendent\\s+of\\s+police)\\b",
+          "weight": 4.5,
+          "description": "Explicit FIR, Zero FIR, or police station reference"
+        },
+        {
+          "id": "BNSS_PAT_COGNIZABLE",
+          "regex": "\\b(theft|stolen|robbery|snatch(ed|ing)|kidnap(ped|ping)?|murder|burglary|assault(ed)?|fraud|cyber\\s*crime|scam)\\b",
+          "weight": 4.0,
+          "description": "Cognizable criminal offence pattern"
+        }
+      ]
+    }
+  },
+  "woman_officer_proviso_patterns": [
+    "\\b(rape|sexual\\s+assault|molest(ation|ed)?|outrage\\s+modesty|modesty\\s+of\\s+a\\s+woman|stalking|voyeurism|acid\\s+attack|domestic\\s+violence|dowry|sexual\\s+harassment|grop(ed|ing)|unwelcome\\s+touch)\\b",
+    "(यौन|बलात्कार|छेड़छाड़|दहेज|घरेलू\\s+हिंसा)",
+    "(ಲೈಂಗಿಕ|ಅತ್ಯಾಚಾರ)",
+    "(பாலியல்|வன்புணர்வு)",
+    "(లైంగిక|అత్యాచారం)",
+    "(ലൈംഗിക|ബലാത്സംഗം)"
+  ],
+  "prelim_enquiry_eligible_patterns": [
+    "\\b(cheating|fraud|defamation|minor\\s+hurt|trespass|criminal\\s+intimidation|dispute|misappropriation|breach\\s+of\\s+trust|matrimonial|commercial\\s+dispute)\\b"
+  ]
+}
