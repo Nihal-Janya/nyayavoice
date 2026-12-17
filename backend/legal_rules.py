@@ -291,6 +291,7 @@ def evaluate_sla_status(
     signature_due_at: datetime | None = None,
     prelim_enquiry_due_at: datetime | None = None,
     officer_refused: bool = False,
+    sla_due_at: datetime | None = None,
 ) -> dict[str, Any]:
     """Evaluate whether a complaint has breached its statutory SLA at `now`."""
     _validate_track(statutory_track)
@@ -380,7 +381,11 @@ def evaluate_sla_status(
             "reason": "Within 14-day BNSS Sec. 173(3) preliminary enquiry window.",
         }
 
-    due_at: datetime = deadlines["sla_due_at"]
+    due_at: datetime = (
+        ensure_utc(sla_due_at)
+        if sla_due_at is not None
+        else deadlines["sla_due_at"]
+    )
     remaining = int((due_at - now_utc).total_seconds())
     if now_utc > due_at and current_status == "REGISTERED":
         if statutory_track == "RAGGING":

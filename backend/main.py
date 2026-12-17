@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 from backend.asr_engine import (
     SUPPORTED_LANGUAGES,
     is_mock_asr_enabled,
+    preload_asr_model,
     transcribe_and_translate,
 )
 from backend.bsa_forensics import seal_audio
@@ -164,10 +165,12 @@ def _seed_demo_complaints() -> None:
                 {
                     "complaint_id": sample["id"],
                     "masked_text": pii_res.masked_text,
-                    "detected_language": sample["language"],
-                    "informant_name": sample["informant_name"],
-                    "is_woman_victim": sample["is_woman_victim"],
-                    "applicable_sections": cls_res.applicable_sections,
+                    "language": sample["language"],
+                    "status": init_status,
+                    "informant_alias": sample["informant_name"],
+                    "woman_officer_required": cls_res.woman_officer_required or sample["is_woman_victim"],
+                    "prelim_enquiry_eligible": cls_res.prelim_enquiry_eligible,
+                    "bsa_sha256": "TEXT_ONLY_INTAKE",
                     "created_at": now_utc,
                 },
             )
@@ -213,6 +216,8 @@ def _seed_demo_complaints() -> None:
 async def lifespan(app: FastAPI):  # noqa: ARG001
     init_db()
     _seed_demo_complaints()
+    if not is_mock_asr_enabled():
+        preload_asr_model()
     yield
 
 
@@ -301,7 +306,7 @@ async def create_complaint(
     detected_language = asr_res.detected_language or (language if language != "auto" else "en")
 
     cls_res = classify_complaint(
-        translated_text,
+        f"{translated_text}\n{raw_transcript}",
         language=detected_language,
         metadata={"is_woman_victim": is_woman_victim, "source_device": source_device},
     )
@@ -318,12 +323,12 @@ async def create_complaint(
         {
             "complaint_id": complaint_id,
             "masked_text": pii_res.masked_text,
-            "detected_language": detected_language,
-            "informant_name": informant_name or "Informant",
-            "is_woman_victim": is_woman_victim,
+            "language": detected_language,
+            "status": initial_status,
+            "informant_alias": informant_name or "Informant (Identity Protected)",
             "woman_officer_required": cls_res.woman_officer_required or is_woman_victim,
-            "applicable_sections": cls_res.applicable_sections,
-            "audio_sha256": audio_sha256,
+            "prelim_enquiry_eligible": cls_res.prelim_enquiry_eligible,
+            "bsa_sha256": audio_sha256 or "TEXT_ONLY_INTAKE",
             "created_at": now_utc,
         },
     )
@@ -383,6 +388,7 @@ async def create_complaint(
         matched_sections=cls_res.applicable_sections,
         classification_reason=cls_res.reasoning,
         legal_draft=complaint.legal_draft,
+        is_woman_victim=complaint.is_woman_victim,
         bsa_certificate=bsa_cert_dict,
     )
 
@@ -537,14 +543,21 @@ def transition_complaint(
 
     prev_status = ComplaintStatus(c.status)
     now_utc = _now_aware_utc()
+    created_aware = _to_aware_utc(c.created_at)
+    assert created_aware is not None
+    sim_now = created_aware + timedelta(hours=c.simulated_hours_elapsed)
+    if now_utc > sim_now and c.simulated_hours_elapsed == 0.0:
+        sim_now = now_utc
+
     c.status = payload.target_status.value
     c.updated_at = _to_naive_utc(now_utc)
 
-    deadlines = compute_sla_deadlines(c.statutory_track, created_at=now_utc, status=c.status)
-    if deadlines.get("prelim_enquiry_due_at") and c.status == ComplaintStatus.PRELIM_ENQUIRY_14D.value:
-        c.sla_deadline_at = _to_naive_utc(deadlines["prelim_enquiry_due_at"])
-    elif deadlines.get("sla_due_at"):
-        c.sla_deadline_at = _to_naive_utc(deadlines["sla_due_at"])
+    if payload.target_status.value != prev_status.value:
+        deadlines = compute_sla_deadlines(c.statutory_track, created_at=sim_now, status=c.status)
+        if deadlines.get("prelim_enquiry_due_at") and c.status == ComplaintStatus.PRELIM_ENQUIRY_14D.value:
+            c.sla_deadline_at = _to_naive_utc(deadlines["prelim_enquiry_due_at"])
+        elif deadlines.get("sla_due_at"):
+            c.sla_deadline_at = _to_naive_utc(deadlines["sla_due_at"])
 
     _append_audit_log(
         db,
@@ -609,6 +622,7 @@ def sla_tick(
             prelim_enquiry_due_at=_to_aware_utc(c.sla_deadline_at)
             if c.status == ComplaintStatus.PRELIM_ENQUIRY_14D.value
             else None,
+            sla_due_at=_to_aware_utc(c.sla_deadline_at),
         )
         recommended = sla_res.get("recommended_status", c.status)
         if recommended != c.status:
