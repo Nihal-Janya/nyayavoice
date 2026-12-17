@@ -10,3 +10,8 @@ storage/
 node_modules/
 frontend/dist/
 frontend/node_modules/
+models/
+ov_cache/
+REVIEW_BUNDLE*.md
+.agents/
+skills-lock.json
