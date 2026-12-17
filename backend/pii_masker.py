@@ -65,7 +65,14 @@ _STRICT_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
         "LOCATION",
         "[LOCATION_REDACTED]",
         re.compile(
-            r"\b(?:Hostel\s*(?:Block\s*[A-Za-z0-9-]+|[A-Za-z0-9-]+)|Room\s*(?:No\.?|Number)?\s*[A-Za-z0-9-]+|Flat\s*(?:No\.?|Number)?\s*[A-Za-z0-9-]+|Cubicle\s*[A-Za-z0-9-]+|Department\s+of\s+[A-Z][A-Za-z\s&]{2,30})\b",
+            r"\b(?:"
+            r"Hostel(?:\s+(?:Block|Wing|Building)\s*[A-Za-z0-9-]+|\s+(?!Room\b|Floor\b)[A-Za-z0-9-]+)?(?:,?\s*(?:Room|Floor)\s*(?:No\.?|Number)?\s*[A-Za-z0-9-]+)+"
+            r"|Hostel\s*(?:Block\s*[A-Za-z0-9-]+|[A-Za-z0-9-]+)"
+            r"|Room\s*(?:No\.?|Number)?\s*[A-Za-z0-9-]+"
+            r"|Flat\s*(?:No\.?|Number)?\s*[A-Za-z0-9-]+"
+            r"|Cubicle\s*[A-Za-z0-9-]+"
+            r"|Department\s+of\s+[A-Z][A-Za-z\s&]{2,30}"
+            r")\b",
             re.IGNORECASE,
         ),
     ),
