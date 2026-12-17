@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nv-bg: #F8F7F4;
+  --nv-surface: #FFFFFF;
+  --nv-alt: #F1EFEA;
+  --nv-ink: #141413;
+  --nv-muted: #5E5C56;
+  --nv-border: rgba(20, 20, 19, 0.12);
+  --nv-accent: #1A4B84;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background-color: var(--nv-bg);
+  color: var(--nv-ink);
+  font-family:
+    'Inter',
+    'Noto Sans Devanagari',
+    'Noto Sans Kannada',
+    'Noto Sans Tamil',
+    'Noto Sans Telugu',
+    'Noto Sans Malayalam',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+/* Skip link hidden until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  background: var(--nv-accent);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 2px;
+}
+
+button,
+a,
+[role='button'],
+[role='tab'],
+[role='switch'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Pressable button polish: explicit transform + background/border transitions, never transition: all */
+.nv-btn {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nv-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+.nv-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.nv-overscroll-contain {
+  overscroll-behavior: contain;
+}
+
+@keyframes nvShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.nv-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 19, 0.06) 25%,
+    rgba(20, 20, 19, 0.12) 50%,
+    rgba(20, 20, 19, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: nvShimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-btn:hover:not(:disabled),
+  .nv-btn:active:not(:disabled) {
+    transform: none;
+  }
+  .nv-shimmer {
+    animation: none;
+    background: rgba(20, 20, 19, 0.08);
+  }
+}
