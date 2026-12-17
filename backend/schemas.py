@@ -79,6 +79,7 @@ class ComplaintCreateResponse(BaseModel):
     matched_sections: List[str] = Field(default_factory=list)
     classification_reason: str
     legal_draft: str
+    is_woman_victim: bool = False
     bsa_certificate: Optional[Dict[str, Any]] = None
 
 
