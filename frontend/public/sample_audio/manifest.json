@@ -1,0 +1,44 @@
+[
+  {
+    "id": "en_zero_fir",
+    "label": "English — Zero FIR Robbery Complaint (BNSS Sec. 173)",
+    "language": "en",
+    "track_hint": "BNSS_EFIR",
+    "file_url": "/sample_audio/en_zero_fir.mp3"
+  },
+  {
+    "id": "hi_posh",
+    "label": "हिन्दी — कार्यस्थल उत्पीड़न शिकायत (POSH Act 2013)",
+    "language": "hi",
+    "track_hint": "POSH",
+    "file_url": "/sample_audio/hi_posh.mp3"
+  },
+  {
+    "id": "kn_ragging",
+    "label": "ಕನ್ನಡ — ಹಾಸ್ಟೆಲ್ ರ್ಯಾಗಿಂಗ್ ದೂರು (UGC Anti-Ragging)",
+    "language": "kn",
+    "track_hint": "RAGGING",
+    "file_url": "/sample_audio/kn_ragging.mp3"
+  },
+  {
+    "id": "ta_theft",
+    "label": "தமிழ் — வீட்டுத் திருட்டு புகார் (BNSS Zero FIR)",
+    "language": "ta",
+    "track_hint": "BNSS_EFIR",
+    "file_url": "/sample_audio/ta_theft.mp3"
+  },
+  {
+    "id": "te_posh",
+    "label": "తెలుగు — కార్యాలయ వేధింపుల ఫిర్యాదు (POSH Act 2013)",
+    "language": "te",
+    "track_hint": "POSH",
+    "file_url": "/sample_audio/te_posh.mp3"
+  },
+  {
+    "id": "ml_ragging",
+    "label": "മലയാളം — ഹോസ്റ്റൽ റാഗിംഗ് പരാതി (UGC Anti-Ragging)",
+    "language": "ml",
+    "track_hint": "RAGGING",
+    "file_url": "/sample_audio/ml_ragging.mp3"
+  }
+]
