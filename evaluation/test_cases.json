@@ -1,0 +1,482 @@
+{
+  "version": "1.0.0",
+  "project": "NyayaVoice",
+  "description": "12 multilingual statutory test cases across en, hi, kn, ta, te, ml covering BNSS Zero FIR, woman-officer proviso, 72h e-FIR expiry, 14d DSP preliminary enquiry breach, BNSS Sec. 173(4) SP escalation, POSH Sec. 16 PII masking + 90d IC cap, and UGC 24h anti-ragging escalation.",
+  "cases": [
+    {
+      "id": "TC-EN-01",
+      "language": "en",
+      "title": "English Zero FIR — Street Robbery & 72h Signature Expiry",
+      "informant_name": "Rajesh Kumar",
+      "source_device": "android-kiosk-01",
+      "is_woman_victim": false,
+      "is_efir_signed": false,
+      "sample_audio_filename": "en_zero_fir.mp3",
+      "native_text": "My name is Rajesh Kumar, phone 9876543210, vehicle KA-01-AB-1234. Yesterday night around 10 PM near MG Road Metro Station outside my home jurisdiction, two men snatched my mobile phone and threatened me. I want to register a Zero FIR.",
+      "english_text": "My name is Rajesh Kumar, phone 9876543210, vehicle KA-01-AB-1234. Yesterday night around 10 PM near MG Road Metro Station outside my home jurisdiction, two men snatched my mobile phone and threatened me. I want to register a Zero FIR.",
+      "expected_track": "BNSS_EFIR",
+      "expected_initial_status": "DRAFT_UNSIGNED",
+      "expected_woman_officer_required": false,
+      "pii_assertions": {
+        "expected_redacted_substrings": ["9876543210", "KA-01-AB-1234"],
+        "expected_placeholders": ["[PHONE_REDACTED]", "[VEHICLE_REDACTED]"]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 73.0,
+          "expected_status": "SIGNATURE_EXPIRED",
+          "note": "BNSS Sec. 173(1)(ii) 72h informant signature window exceeded (+73h)"
+        }
+      ],
+      "expected_final_status": "SIGNATURE_EXPIRED"
+    },
+    {
+      "id": "TC-EN-02",
+      "language": "en",
+      "title": "English POSH — Workplace Quid Pro Quo, Sec. 16 Masking & 90d IC Breach",
+      "informant_name": "Ananya Rao",
+      "source_device": "web-portal",
+      "is_woman_victim": true,
+      "is_efir_signed": false,
+      "sample_audio_filename": "en_zero_fir.mp3",
+      "native_text": "My name is Ananya Rao, Emp ID: EMP-4421, email ananya.rao@techcorp.in, phone 9845011223. At my workplace in Cubicle B-14, my manager Mr. Vikram Sethi has been making unwelcome sexual advances and threatening to block my appraisal unless I comply with his sexual favour.",
+      "english_text": "My name is Ananya Rao, Emp ID: EMP-4421, email ananya.rao@techcorp.in, phone 9845011223. At my workplace in Cubicle B-14, my manager Mr. Vikram Sethi has been making unwelcome sexual advances and threatening to block my appraisal unless I comply with his sexual favour.",
+      "expected_track": "POSH",
+      "expected_initial_status": "REGISTERED",
+      "expected_woman_officer_required": true,
+      "pii_assertions": {
+        "expected_redacted_substrings": [
+          "Ananya Rao",
+          "EMP-4421",
+          "ananya.rao@techcorp.in",
+          "9845011223",
+          "Cubicle B-14",
+          "Vikram Sethi"
+        ],
+        "expected_placeholders": [
+          "[NAME_REDACTED]",
+          "[ID_REDACTED]",
+          "[EMAIL_REDACTED]",
+          "[PHONE_REDACTED]",
+          "[LOCATION_REDACTED]"
+        ]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 2184.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "POSH Sec. 11(4) 90-day ICC inquiry completion cap breached (+91d = 2184h)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-HI-01",
+      "language": "hi",
+      "title": "Hindi BNSS — Woman-Officer Proviso & SHO Refusal SP Escalation",
+      "informant_name": "Meera Verma",
+      "source_device": "android-kiosk-02",
+      "is_woman_victim": true,
+      "is_efir_signed": false,
+      "sample_audio_filename": "hi_posh.mp3",
+      "native_text": "मेरा नाम मीरा वर्मा है, फोन 9811223344। कल रात रेलवे स्टेशन के पास एक व्यक्ति ने मेरा पीछा किया और छेड़छाड़ की। मैं पुलिस स्टेशन में ई-एफआईआर दर्ज कराना चाहती हूँ।",
+      "english_text": "My name is Meera Verma, phone 9811223344. Last night near the railway station a man followed me with stalking and molestation. I want to file an e-FIR at the police station.",
+      "expected_track": "BNSS_EFIR",
+      "expected_initial_status": "DRAFT_UNSIGNED",
+      "expected_woman_officer_required": true,
+      "pii_assertions": {
+        "expected_redacted_substrings": ["9811223344"],
+        "expected_placeholders": ["[PHONE_REDACTED]"]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sign",
+          "informant_name": "Meera Verma",
+          "signature_method": "aadhaar_esign_mock",
+          "expected_status": "REGISTERED",
+          "note": "Informant signs e-FIR within 72h BNSS Sec. 173(1)(ii) window"
+        },
+        {
+          "action": "transition",
+          "target_status": "ESCALATED_SP",
+          "actor": "Meera Verma",
+          "reason": "Officer-in-charge refused to record FIR; escalated to SP under BNSS Sec. 173(4)",
+          "dsp_approved": false,
+          "officer_refused": true,
+          "expected_status": "ESCALATED_SP",
+          "note": "BNSS Sec. 173(4) escalation to Superintendent of Police on officer refusal"
+        }
+      ],
+      "expected_final_status": "ESCALATED_SP"
+    },
+    {
+      "id": "TC-HI-02",
+      "language": "hi",
+      "title": "Hindi POSH — Hostile Workplace, Sec. 16 Masking & 90d IC Breach",
+      "informant_name": "Priya Sharma",
+      "source_device": "web-mic",
+      "is_woman_victim": true,
+      "is_efir_signed": false,
+      "sample_audio_filename": "hi_posh.mp3",
+      "native_text": "मेरा नाम प्रिया शर्मा है, फोन 9822334455। मेरे कार्यस्थल में वरिष्ठ प्रबंधक पिछले दो सप्ताह से यौन उत्पीड़न और अवांछित टिप्पणियां कर रहे हैं।",
+      "english_text": "My name is Priya Sharma, Staff ID: STF-908, phone 9822334455, email priya.s@finserv.co.in. At my workplace in Department of Finance, my supervisor Mr. Rakesh Kapoor has been making unwelcome sexual harassment advances.",
+      "expected_track": "POSH",
+      "expected_initial_status": "REGISTERED",
+      "expected_woman_officer_required": true,
+      "pii_assertions": {
+        "expected_redacted_substrings": [
+          "Priya Sharma",
+          "STF-908",
+          "9822334455",
+          "priya.s@finserv.co.in",
+          "Department of Finance",
+          "Rakesh Kapoor"
+        ],
+        "expected_placeholders": [
+          "[NAME_REDACTED]",
+          "[ID_REDACTED]",
+          "[PHONE_REDACTED]",
+          "[EMAIL_REDACTED]",
+          "[LOCATION_REDACTED]"
+        ]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 2184.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "POSH Sec. 11(4) 90-day ICC inquiry SLA breached (+91d)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-KN-01",
+      "language": "kn",
+      "title": "Kannada UGC Anti-Ragging — Hostel Abuse & 24h FIR SLA Breach",
+      "informant_name": "Kiran Kumar",
+      "source_device": "campus-helpline",
+      "is_woman_victim": false,
+      "is_efir_signed": false,
+      "sample_audio_filename": "kn_ragging.mp3",
+      "native_text": "ನನ್ನ ಹೆಸರು ಕಿರಣ್ ಕುಮಾರ್, ಫೋನ್ 9900112233. ಹಾಸ್ಟೆಲ್ ಬ್ಲಾಕ್ ಬಿ ರೂಮ್ 204 ರಲ್ಲಿ ಹಿರಿಯ ವಿದ್ಯಾರ್ಥಿಗಳು ನನ್ನನ್ನು ರಾತ್ರಿ ರ್ಯಾಗಿಂಗ್ ಮಾಡಿ ಬೆದರಿಕೆ ಹಾಕಿದ್ದಾರೆ.",
+      "english_text": "My name is Kiran Kumar, USN: STU24CS042, phone 9900112233. In Hostel Block B, Room 204, senior students subjected freshers to ragging at night and humiliated us.",
+      "expected_track": "RAGGING",
+      "expected_initial_status": "REGISTERED",
+      "expected_woman_officer_required": false,
+      "pii_assertions": {
+        "expected_redacted_substrings": [
+          "Kiran Kumar",
+          "STU24CS042",
+          "9900112233",
+          "Hostel Block B",
+          "Room 204"
+        ],
+        "expected_placeholders": [
+          "[NAME_REDACTED]",
+          "[ID_REDACTED]",
+          "[PHONE_REDACTED]",
+          "[LOCATION_REDACTED]"
+        ]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 25.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "UGC Anti-Ragging Reg. 6.3/7 mandatory 24h FIR SLA breached (+25h)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-KN-02",
+      "language": "kn",
+      "title": "Kannada BNSS — Commercial Fraud & 14-Day DSP Preliminary Enquiry Breach",
+      "informant_name": "Suresh Babu",
+      "source_device": "web-mic",
+      "is_woman_victim": false,
+      "is_efir_signed": false,
+      "sample_audio_filename": "kn_ragging.mp3",
+      "native_text": "ನನ್ನ ಹೆಸರು ಸುರೇಶ್ ಬಾಬು, ಫೋನ್ 9740112233. ವಾಣಿಜ್ಯ ವ್ಯವಹಾರದಲ್ಲಿ ನನಗೆ ವಂಚನೆ ಮತ್ತು ದ್ರೋಹವಾಗಿದೆ, ದಯವಿಟ್ಟು ಪೊಲೀಸ್ ಠಾಣೆಯಲ್ಲಿ ಎಫ್‌ಐಆರ್ ದಾಖಲಿಸಿ.",
+      "english_text": "My name is Suresh Babu, phone 9740112233, Aadhaar 4321 8765 1098. Someone committed fraud and cheating in a commercial dispute with breach of trust; I want to file an FIR at the police station.",
+      "expected_track": "BNSS_EFIR",
+      "expected_initial_status": "DRAFT_UNSIGNED",
+      "expected_woman_officer_required": false,
+      "pii_assertions": {
+        "expected_redacted_substrings": ["9740112233", "4321 8765 1098"],
+        "expected_placeholders": ["[PHONE_REDACTED]", "[AADHAAR_REDACTED]"]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sign",
+          "informant_name": "Suresh Babu",
+          "signature_method": "aadhaar_esign_mock",
+          "expected_status": "REGISTERED",
+          "note": "Informant signs e-FIR within 72h"
+        },
+        {
+          "action": "transition",
+          "target_status": "PRELIM_ENQUIRY_14D",
+          "actor": "DSP Bengaluru",
+          "reason": "DSP approved 14-day preliminary enquiry under BNSS Sec. 173(3)",
+          "dsp_approved": true,
+          "officer_refused": false,
+          "expected_status": "PRELIM_ENQUIRY_14D",
+          "note": "Enter 14-day DSP-approved preliminary enquiry"
+        },
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 360.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "BNSS Sec. 173(3) 14-day preliminary enquiry window breached (+15d = 360h)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-TA-01",
+      "language": "ta",
+      "title": "Tamil BNSS — House Burglary Zero FIR, Sign & Resolution",
+      "informant_name": "Arun Karthik",
+      "source_device": "android-kiosk-03",
+      "is_woman_victim": false,
+      "is_efir_signed": false,
+      "sample_audio_filename": "ta_theft.mp3",
+      "native_text": "என் பெயர் அருண், தொலைபேசி 9444112233. நேற்று இரவு என் வீட்டில் திருட்டு நடந்தது, நகை மற்றும் பணம் திருடப்பட்டது, காவல்துறையில் ஜீரோ எஃப்ஐஆர் பதிவு செய்ய வேண்டும்.",
+      "english_text": "My name is Arun, phone 9444112233, email arun.k@mail.in. Last night a theft and burglary occurred at my house, and jewelry and cash were stolen; I want to register a Zero FIR at the police station.",
+      "expected_track": "BNSS_EFIR",
+      "expected_initial_status": "DRAFT_UNSIGNED",
+      "expected_woman_officer_required": false,
+      "pii_assertions": {
+        "expected_redacted_substrings": ["9444112233", "arun.k@mail.in"],
+        "expected_placeholders": ["[PHONE_REDACTED]", "[EMAIL_REDACTED]"]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sign",
+          "informant_name": "Arun Karthik",
+          "signature_method": "aadhaar_esign_mock",
+          "expected_status": "REGISTERED",
+          "note": "Informant signs Zero FIR within 72h"
+        },
+        {
+          "action": "transition",
+          "target_status": "RESOLVED",
+          "actor": "SHO Chennai",
+          "reason": "Transferred to jurisdictional station and property recovered",
+          "dsp_approved": false,
+          "officer_refused": false,
+          "expected_status": "RESOLVED",
+          "note": "Complaint resolved after Zero FIR action"
+        }
+      ],
+      "expected_final_status": "RESOLVED"
+    },
+    {
+      "id": "TC-TA-02",
+      "language": "ta",
+      "title": "Tamil UGC Anti-Ragging — Hostel Coercion & 24h FIR Breach",
+      "informant_name": "Karthik Sundar",
+      "source_device": "campus-helpline",
+      "is_woman_victim": false,
+      "is_efir_signed": false,
+      "sample_audio_filename": "ta_theft.mp3",
+      "native_text": "என் பெயர் கார்த்திக், தொலைபேசி 9445667788. கல்லூரி விடுதி அறையில் சீனியர் மாணவர்கள் என்னை ரேகிங் செய்து துன்புறுத்தினர்.",
+      "english_text": "My name is Karthik, Roll No: 24ME108, phone 9445667788. In Hostel Block C, Room 112, senior students forced freshers into ragging and bullied us.",
+      "expected_track": "RAGGING",
+      "expected_initial_status": "REGISTERED",
+      "expected_woman_officer_required": false,
+      "pii_assertions": {
+        "expected_redacted_substrings": [
+          "Karthik",
+          "24ME108",
+          "9445667788",
+          "Hostel Block C",
+          "Room 112"
+        ],
+        "expected_placeholders": [
+          "[NAME_REDACTED]",
+          "[ID_REDACTED]",
+          "[PHONE_REDACTED]",
+          "[LOCATION_REDACTED]"
+        ]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 25.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "UGC 24h FIR SLA breached (+25h)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-TE-01",
+      "language": "te",
+      "title": "Telugu POSH — ICC Complaint, PAN/Location Masking & 90d Breach",
+      "informant_name": "Swathi Reddy",
+      "source_device": "web-portal",
+      "is_woman_victim": true,
+      "is_efir_signed": false,
+      "sample_audio_filename": "te_posh.mp3",
+      "native_text": "నా పేరు స్వాతి, ఫోన్ 9848012345. నా కార్యాలయంలో మేనేజర్ నన్ను లైంగిక వేధింపులకు గురిచేస్తున్నారు మరియు ఫిర్యాదు చేస్తే ఉద్యోగం తీసేస్తామని బెదిరిస్తున్నారు.",
+      "english_text": "My name is Swathi Reddy, Employee ID: EMP-7732, phone 9848012345, PAN ABCDE1234F. At my workplace in Flat 302, my manager Mr. Ramesh Naidu is subjecting me to sexual harassment and threatening my job if I complain to the ICC.",
+      "expected_track": "POSH",
+      "expected_initial_status": "REGISTERED",
+      "expected_woman_officer_required": true,
+      "pii_assertions": {
+        "expected_redacted_substrings": [
+          "Swathi Reddy",
+          "EMP-7732",
+          "9848012345",
+          "ABCDE1234F",
+          "Flat 302",
+          "Ramesh Naidu"
+        ],
+        "expected_placeholders": [
+          "[NAME_REDACTED]",
+          "[ID_REDACTED]",
+          "[PHONE_REDACTED]",
+          "[PAN_REDACTED]",
+          "[LOCATION_REDACTED]"
+        ]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 2184.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "POSH 90-day ICC inquiry cap breached (+91d)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-TE-02",
+      "language": "te",
+      "title": "Telugu BNSS — Cybercrime Fraud & 14-Day DSP Enquiry Breach",
+      "informant_name": "Venkat Rao",
+      "source_device": "web-mic",
+      "is_woman_victim": false,
+      "is_efir_signed": false,
+      "sample_audio_filename": "te_posh.mp3",
+      "native_text": "నా పేరు వెంకట్, ఫోన్ 9949112233. ఆన్‌లైన్ మోసం మరియు దొంగతనం ద్వారా నా బ్యాంక్ ఖాతా నుండి డబ్బు పోయింది, పోలీసు స్టేషన్‌లో ఎఫ్‌ఐఆర్ నమోదు చేయాలి.",
+      "english_text": "My name is Venkat Rao, phone 9949112233, UPI venkat@okaxis. I suffered cybercrime fraud and cheating with criminal intimidation; I want to register an FIR at the police station.",
+      "expected_track": "BNSS_EFIR",
+      "expected_initial_status": "DRAFT_UNSIGNED",
+      "expected_woman_officer_required": false,
+      "pii_assertions": {
+        "expected_redacted_substrings": ["9949112233", "venkat@okaxis"],
+        "expected_placeholders": ["[PHONE_REDACTED]", "[UPI_REDACTED]"]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sign",
+          "informant_name": "Venkat Rao",
+          "signature_method": "aadhaar_esign_mock",
+          "expected_status": "REGISTERED",
+          "note": "Informant signs e-FIR within 72h"
+        },
+        {
+          "action": "transition",
+          "target_status": "PRELIM_ENQUIRY_14D",
+          "actor": "DSP Hyderabad",
+          "reason": "DSP approved 14-day preliminary enquiry for cyber fraud under BNSS Sec. 173(3)",
+          "dsp_approved": true,
+          "officer_refused": false,
+          "expected_status": "PRELIM_ENQUIRY_14D",
+          "note": "Start 14-day DSP preliminary enquiry"
+        },
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 360.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "14-day DSP preliminary enquiry SLA breached (+15d = 360h)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-ML-01",
+      "language": "ml",
+      "title": "Malayalam UGC Anti-Ragging — Hostel Assault & 24h FIR Breach",
+      "informant_name": "Amal Menon",
+      "source_device": "campus-helpline",
+      "is_woman_victim": false,
+      "is_efir_signed": false,
+      "sample_audio_filename": "ml_ragging.mp3",
+      "native_text": "എന്റെ പേര് അമൽ, ഫോൺ 9447112233. കോളേജ് ഹോസ്റ്റലിൽ സീനിയർ വിദ്യാർത്ഥികൾ എന്നെ റാഗിംഗ് ചെയ്യുകയും ശാരീരികമായി ഉപദ്രവിക്കുകയും ചെയ്തു.",
+      "english_text": "My name is Amal Menon, Student ID: STU-5519, phone 9447112233. At the college Hostel Block A, Room 105, senior students subjected me to ragging and humiliated juniors.",
+      "expected_track": "RAGGING",
+      "expected_initial_status": "REGISTERED",
+      "expected_woman_officer_required": false,
+      "pii_assertions": {
+        "expected_redacted_substrings": [
+          "Amal Menon",
+          "STU-5519",
+          "9447112233",
+          "Hostel Block A",
+          "Room 105"
+        ],
+        "expected_placeholders": [
+          "[NAME_REDACTED]",
+          "[ID_REDACTED]",
+          "[PHONE_REDACTED]",
+          "[LOCATION_REDACTED]"
+        ]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sla_tick",
+          "hours_elapsed": 25.0,
+          "expected_status": "ESCALATED_L2",
+          "note": "UGC Anti-Ragging 24h FIR SLA breached (+25h)"
+        }
+      ],
+      "expected_final_status": "ESCALATED_L2"
+    },
+    {
+      "id": "TC-ML-02",
+      "language": "ml",
+      "title": "Malayalam BNSS — Woman-Officer Proviso & Refusal SP Escalation",
+      "informant_name": "Lakshmi Nair",
+      "source_device": "android-kiosk-04",
+      "is_woman_victim": true,
+      "is_efir_signed": false,
+      "sample_audio_filename": "ml_ragging.mp3",
+      "native_text": "എന്റെ പേര് ലക്ഷ്മി നായർ, ഫോൺ 9895112233. എന്റെ ഭർത്താവിന്റെ വീട്ടിൽ നിന്ന് സ്ത്രീധന പീഡനവും ഗാർഹിക അതിക്രമവും നേരിടുന്നു, പോലീസ് സ്റ്റേഷനിൽ എഫ്‌ഐആർ രജിസ്റ്റർ ചെയ്യണം.",
+      "english_text": "My name is Lakshmi Nair, phone 9895112233. I am facing domestic violence and dowry harassment and assault; I want to file a Zero FIR at the police station.",
+      "expected_track": "BNSS_EFIR",
+      "expected_initial_status": "DRAFT_UNSIGNED",
+      "expected_woman_officer_required": true,
+      "pii_assertions": {
+        "expected_redacted_substrings": ["9895112233"],
+        "expected_placeholders": ["[PHONE_REDACTED]"]
+      },
+      "escalation_workflow": [
+        {
+          "action": "sign",
+          "informant_name": "Lakshmi Nair",
+          "signature_method": "aadhaar_esign_mock",
+          "expected_status": "REGISTERED",
+          "note": "Informant signs e-FIR within 72h"
+        },
+        {
+          "action": "transition",
+          "target_status": "ESCALATED_SP",
+          "actor": "Lakshmi Nair",
+          "reason": "SHO refused to record Zero FIR; escalated to SP under BNSS Sec. 173(4)",
+          "dsp_approved": false,
+          "officer_refused": true,
+          "expected_status": "ESCALATED_SP",
+          "note": "BNSS Sec. 173(4) SP escalation on officer refusal"
+        }
+      ],
+      "expected_final_status": "ESCALATED_SP"
+    }
+  ]
+}

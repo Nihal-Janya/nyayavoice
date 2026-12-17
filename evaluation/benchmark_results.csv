@@ -1,0 +1,13 @@
+case_id,language,title,complaint_id,expected_track,actual_track,track_ok,expected_final_status,actual_final_status,escalation_ok,bsa_sha256_ok,pii_masking_ok,woman_proviso_ok,intake_ms,total_ms,notes
+TC-EN-01,en,English Zero FIR — Street Robbery & 72h Signature Expiry,NV-60DC2F8D38,BNSS_EFIR,BNSS_EFIR,True,SIGNATURE_EXPIRED,SIGNATURE_EXPIRED,True,True,True,True,14.55,36.79,PASS
+TC-EN-02,en,"English POSH — Workplace Quid Pro Quo, Sec. 16 Masking & 90d IC Breach",NV-74B7E6E332,POSH,POSH,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,9.58,28.65,PASS
+TC-HI-01,hi,Hindi BNSS — Woman-Officer Proviso & SHO Refusal SP Escalation,NV-AD7EF04AE9,BNSS_EFIR,BNSS_EFIR,True,ESCALATED_SP,ESCALATED_SP,True,True,True,True,9.92,37.51,PASS
+TC-HI-02,hi,"Hindi POSH — Hostile Workplace, Sec. 16 Masking & 90d IC Breach",NV-7E10BB11C1,POSH,POSH,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,9.8,28.56,PASS
+TC-KN-01,kn,Kannada UGC Anti-Ragging — Hostel Abuse & 24h FIR SLA Breach,NV-2153C12262,RAGGING,RAGGING,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,10.63,30.07,PASS
+TC-KN-02,kn,Kannada BNSS — Commercial Fraud & 14-Day DSP Preliminary Enquiry Breach,NV-1F751AA2E9,BNSS_EFIR,BNSS_EFIR,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,9.37,45.21,PASS
+TC-TA-01,ta,"Tamil BNSS — House Burglary Zero FIR, Sign & Resolution",NV-3CB9C93D0B,BNSS_EFIR,BNSS_EFIR,True,RESOLVED,RESOLVED,True,True,True,True,10.09,36.13,PASS
+TC-TA-02,ta,Tamil UGC Anti-Ragging — Hostel Coercion & 24h FIR Breach,NV-0CBEC67EB9,RAGGING,RAGGING,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,9.91,29.06,PASS
+TC-TE-01,te,"Telugu POSH — ICC Complaint, PAN/Location Masking & 90d Breach",NV-2A157337F5,POSH,POSH,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,9.65,28.49,PASS
+TC-TE-02,te,Telugu BNSS — Cybercrime Fraud & 14-Day DSP Enquiry Breach,NV-7911AA6399,BNSS_EFIR,BNSS_EFIR,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,11.13,59.0,PASS
+TC-ML-01,ml,Malayalam UGC Anti-Ragging — Hostel Assault & 24h FIR Breach,NV-55CABAB3B0,RAGGING,RAGGING,True,ESCALATED_L2,ESCALATED_L2,True,True,True,True,10.62,30.33,PASS
+TC-ML-02,ml,Malayalam BNSS — Woman-Officer Proviso & Refusal SP Escalation,NV-BD7ABDF2DB,BNSS_EFIR,BNSS_EFIR,True,ESCALATED_SP,ESCALATED_SP,True,True,True,True,8.49,34.75,PASS
