@@ -20,6 +20,8 @@ import unicodedata
 
 import numpy as np
 
+from backend.translator import translate_to_english
+
 logger = logging.getLogger(__name__)
 
 SUPPORTED_LANGUAGES: dict[str, str] = {
@@ -125,6 +127,7 @@ class ASRResult:
     model_name: str
     device: str = "cpu"
     processing_ms: float = 0.0
+    translation_provider: str = "whisper-local"
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable dictionary representation."""
@@ -639,6 +642,7 @@ def _mock_transcribe(
         model_name="mock-faster-whisper",
         device="mock",
         processing_ms=elapsed_ms,
+        translation_provider="passthrough-en" if resolved_lang == "en" else "mock-translator",
     )
 
 
@@ -673,9 +677,22 @@ def transcribe_and_translate(
         if text_hint and text_hint.strip():
             clean_hint, _ = _sanitize_text(text_hint)
             resolved = normalized_lang or _infer_language_from_script(clean_hint) or "en"
+            en_text = clean_hint
+            translation_provider = "passthrough-en"
+            if resolved != "en":
+                try:
+                    tr = translate_to_english(clean_hint, source_language=resolved, mock=False)
+                    if not tr.is_fallback and _is_valid_english_translation(tr.translated_text):
+                        en_text = tr.translated_text
+                        translation_provider = tr.provider
+                    else:
+                        translation_provider = tr.provider
+                except Exception as exc:
+                    logger.warning("Typed text translation failed (%s); keeping native text.", exc)
+                    translation_provider = "whisper-fallback"
             return ASRResult(
                 transcript_native=clean_hint,
-                transcript_en=clean_hint,
+                transcript_en=en_text,
                 detected_language=resolved,
                 language_confidence=1.0 if normalized_lang else 0.9,
                 duration_seconds=0.0,
@@ -684,6 +701,7 @@ def transcribe_and_translate(
                 model_name="text-intake",
                 device="cpu",
                 processing_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
+                translation_provider=translation_provider,
             )
         raise ValueError("Either audio_bytes or file_path must be provided")
 
@@ -794,11 +812,33 @@ def transcribe_and_translate(
             native_text = (text_hint or "").strip()
             segments_list = [{"start": 0.0, "end": duration, "text": native_text}] if native_text else []
 
+    translation_provider = "passthrough-en"
     if detected == "en":
         en_text = native_text
     else:
         en_text = ""
-        if ov_pipe is not None:
+        translation_provider = "whisper-local"
+        if native_text.strip():
+            try:
+                tr = translate_to_english(native_text, source_language=detected, mock=False)
+                if not tr.is_fallback and _is_valid_english_translation(tr.translated_text):
+                    en_text = tr.translated_text
+                    translation_provider = tr.provider
+                    logger.info(
+                        "Translated transcript via %s in %.1f ms (lang=%s).",
+                        tr.provider,
+                        tr.latency_ms,
+                        detected,
+                    )
+                elif not tr.is_fallback:
+                    logger.warning(
+                        "Translation provider %s returned invalid English text; falling back to Whisper translate.",
+                        tr.provider,
+                    )
+            except Exception as exc:
+                logger.warning("translate_to_english failed (%s); falling back to Whisper translate.", exc)
+
+        if not en_text and ov_pipe is not None:
             try:
                 tr_cfg = _build_ov_config(ov_pipe, detected, task="translate", greedy_retry=False)
                 tr_res = ov_pipe.generate(audio_list, tr_cfg)
@@ -806,6 +846,7 @@ def transcribe_and_translate(
                 tr_clean, _ = _sanitize_text(tr_raw)
                 if _is_valid_english_translation(tr_clean):
                     en_text = tr_clean
+                    translation_provider = "whisper-local"
             except Exception as exc:
                 logger.warning("OpenVINO translate failed (%s); falling back to faster-whisper.", exc)
 
@@ -819,11 +860,13 @@ def transcribe_and_translate(
                 )
                 if _is_valid_english_translation(fw_en):
                     en_text = fw_en
+                    translation_provider = "whisper-local"
             except Exception as exc:
                 logger.warning("Fallback faster-whisper translate failed: %s", exc)
 
         if not en_text:
             en_text = native_text
+            translation_provider = "whisper-fallback"
 
     processing_ms = round((time.perf_counter() - t_start) * 1000.0, 2)
     return ASRResult(
@@ -837,4 +880,5 @@ def transcribe_and_translate(
         model_name=model_name,
         device=active_device,
         processing_ms=processing_ms,
+        translation_provider=translation_provider,
     )
