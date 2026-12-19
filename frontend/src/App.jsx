@@ -3,6 +3,8 @@ import { AnimatePresence, MotionConfig } from 'motion/react';
 import { Check, ChevronDown, Scale, SlidersHorizontal } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 import {
+  AUTHORITY_SESSION_KEY,
+  clearAuthoritySessionPasscode,
   fetchComplaintDetail,
   fetchComplaints,
   signComplaint,
@@ -23,8 +25,6 @@ const NAV_TABS = [
   { id: 'report', label: 'File Report' },
   { id: 'authority', label: 'Authority' },
 ];
-
-const AUTHORITY_SESSION_KEY = 'nyayavoice_authority_unlocked';
 
 export default function App() {
   const [view, setView] = useState('home'); // 'home' | 'report' | 'authority'
@@ -126,6 +126,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       window.sessionStorage.removeItem(AUTHORITY_SESSION_KEY);
     }
+    clearAuthoritySessionPasscode();
     setAuthorityUnlocked(false);
     setComplaints([]);
     setAuthorityDetail(null);

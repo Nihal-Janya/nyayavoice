@@ -411,6 +411,44 @@ export function formatActorLabel(actor) {
   return map[actor] || actor;
 }
 
+export function formatTranslationProviderLabel(provider) {
+  if (!provider) return null;
+  const key = String(provider).trim().toLowerCase();
+  const map = {
+    sarvam: 'Sarvam AI',
+    'sarvam-ai': 'Sarvam AI',
+    sarvam_ai: 'Sarvam AI',
+    bhasini: 'Bhasini API',
+    'bhasini-api': 'Bhasini API',
+    bhasini_api: 'Bhasini API',
+    'google-translate': 'Google Translate',
+    google_translate: 'Google Translate',
+    google: 'Google Translate',
+    'deep-translator': 'Google Translate',
+    deep_translator: 'Google Translate',
+    openvino: 'OpenVINO Local',
+    'openvino-local': 'OpenVINO Local',
+    openvino_local: 'OpenVINO Local',
+    'whisper-local': 'Whisper Local',
+    'whisper-fallback': 'Whisper Local',
+    'faster-whisper': 'Whisper Local',
+    'mock-translator': 'Mock Translator',
+    mock_translator: 'Mock Translator',
+    mock: 'Mock Translator',
+    'passthrough-en': 'Native English',
+    passthrough_en: 'Native English',
+  };
+  if (map[key]) return map[key];
+  if (key.includes('sarvam')) return 'Sarvam AI';
+  if (key.includes('bhasini')) return 'Bhasini API';
+  if (key.includes('google') || key.includes('deep')) return 'Google Translate';
+  if (key.includes('openvino')) return 'OpenVINO Local';
+  if (key.includes('mock')) return 'Mock Translator';
+  if (key.includes('whisper')) return 'Whisper Local';
+  if (key.includes('passthrough')) return 'Native English';
+  return provider;
+}
+
 export function buildEscalationDossier(summary, detail, format = 'md') {
   if (!summary || !detail) return '';
   const breach = getBreachNotice(summary);

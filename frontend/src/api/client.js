@@ -25,8 +25,39 @@ async function parseJsonOrThrow(response) {
   return payload;
 }
 
+export const AUTHORITY_SESSION_KEY = 'nyayavoice_authority_unlocked';
+export const AUTHORITY_PASSCODE_KEY = 'nyayavoice_authority_passcode';
+
+export function setAuthoritySessionPasscode(passcode) {
+  if (typeof window === 'undefined') return;
+  if (passcode) {
+    window.sessionStorage.setItem(AUTHORITY_PASSCODE_KEY, String(passcode));
+  } else {
+    window.sessionStorage.removeItem(AUTHORITY_PASSCODE_KEY);
+  }
+}
+
+export function clearAuthoritySessionPasscode() {
+  if (typeof window === 'undefined') return;
+  window.sessionStorage.removeItem(AUTHORITY_PASSCODE_KEY);
+}
+
+export function getAuthorityAuthHeaders() {
+  if (typeof window === 'undefined') return {};
+  const passcode = window.sessionStorage.getItem(AUTHORITY_PASSCODE_KEY);
+  if (!passcode) return {};
+  return { 'X-Authority-Passcode': passcode };
+}
+
 export async function fetchHealth() {
   const res = await fetch('/health');
+  return parseJsonOrThrow(res);
+}
+
+export async function fetchPublicCaseStatus(complaintId) {
+  const res = await fetch(
+    `/api/complaints/${encodeURIComponent(complaintId)}/public-status`
+  );
   return parseJsonOrThrow(res);
 }
 
@@ -36,12 +67,16 @@ export async function fetchComplaints({ track = '', status = '', limit = 100, of
   if (status) params.set('status', status);
   params.set('limit', String(limit));
   params.set('offset', String(offset));
-  const res = await fetch(`/api/complaints?${params.toString()}`);
+  const res = await fetch(`/api/complaints?${params.toString()}`, {
+    headers: getAuthorityAuthHeaders(),
+  });
   return parseJsonOrThrow(res);
 }
 
 export async function fetchComplaintDetail(complaintId) {
-  const res = await fetch(`/api/complaints/${encodeURIComponent(complaintId)}`);
+  const res = await fetch(`/api/complaints/${encodeURIComponent(complaintId)}`, {
+    headers: getAuthorityAuthHeaders(),
+  });
   return parseJsonOrThrow(res);
 }
 
@@ -104,7 +139,7 @@ export async function transitionComplaint(
 ) {
   const res = await fetch(`/api/complaints/${encodeURIComponent(complaintId)}/transition`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...getAuthorityAuthHeaders() },
     body: JSON.stringify({
       target_status: targetStatus,
       actor,
@@ -125,7 +160,7 @@ export async function tickSla({ hoursElapsed = 0, complaintId = null } = {}) {
   }
   const res = await fetch('/api/sla/tick', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...getAuthorityAuthHeaders() },
     body: JSON.stringify(body),
   });
   return parseJsonOrThrow(res);
@@ -138,7 +173,9 @@ export async function verifyForensics(complaintId, expectedHash = '') {
   }
   const qs = params.toString();
   const url = `/api/complaints/${encodeURIComponent(complaintId)}/forensics${qs ? `?${qs}` : ''}`;
-  const res = await fetch(url);
+  const res = await fetch(url, {
+    headers: getAuthorityAuthHeaders(),
+  });
   return parseJsonOrThrow(res);
 }
 

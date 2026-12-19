@@ -10,19 +10,26 @@ import {
   Gavel,
   History,
   KeyRound,
+  Languages,
   Lock,
   RefreshCw,
   ShieldAlert,
   Unlock,
+  Workflow,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { transitionComplaint } from '../api/client';
+import {
+  clearAuthoritySessionPasscode,
+  setAuthoritySessionPasscode,
+  transitionComplaint,
+} from '../api/client';
 import {
   buildEscalationDossier,
   computeSlaCountdown,
   formatActionLabel,
   formatActorLabel,
   formatReadableDate,
+  formatTranslationProviderLabel,
   formatUtcTimestamp,
   getBreachNotice,
   highlightRedactions,
@@ -31,6 +38,7 @@ import {
 } from '../utils/statutes';
 import BsaSealCard from './BsaSealCard';
 import KpiStrip from './KpiStrip';
+import StatuteMatchesCard from './StatuteMatchesCard';
 import OriginMenu from './motion/OriginMenu';
 import PillTabs from './motion/PillTabs';
 import RollingNumber from './motion/RollingNumber';
@@ -76,7 +84,9 @@ export default function AuthorityPortal({
   const handlePasscodeSubmit = (e) => {
     e.preventDefault();
     setPasscodeError('');
-    if (passcodeInput.trim() === '1234') {
+    const cleanPasscode = passcodeInput.trim();
+    if (cleanPasscode === 'auth@3241') {
+      setAuthoritySessionPasscode(cleanPasscode);
       setPasscodeInput('');
       onUnlock?.();
       toast.success('Authority Portal unlocked');
@@ -155,6 +165,11 @@ export default function AuthorityPortal({
   const breachNotice = getBreachNotice(summary);
   const slaCountdown = computeSlaCountdown(summary);
   const trackMeta = summary ? TRACK_META[summary.statutory_track] : null;
+  const workflowEventId = detail?.workflow_event_id ?? summary?.workflow_event_id ?? null;
+  const translationProvider =
+    detail?.translation_provider ?? summary?.translation_provider ?? null;
+  const translationProviderLabel = formatTranslationProviderLabel(translationProvider);
+  const matchedStatutes = detail?.matched_statutes || summary?.matched_statutes || [];
   const isTerminal =
     summary?.status === 'RESOLVED' || summary?.status === 'SIGNATURE_EXPIRED';
 
@@ -217,6 +232,7 @@ export default function AuthorityPortal({
         <button
           type="button"
           onClick={() => {
+            clearAuthoritySessionPasscode();
             onLock?.();
             toast.info('Authority Portal locked');
           }}
@@ -438,6 +454,40 @@ export default function AuthorityPortal({
                         <p className="text-xs text-muted">
                           {trackMeta?.fullStatute} · Filed {formatReadableDate(summary.created_at)}
                         </p>
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          <span
+                            title={
+                              workflowEventId
+                                ? `Durable SLA Event ID: ${workflowEventId}`
+                                : 'Using local simulated SLA clock'
+                            }
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium ${
+                              workflowEventId
+                                ? 'border-emerald-300/80 bg-emerald-50 text-statute-emerald'
+                                : 'border-black/12 bg-stone text-muted'
+                            }`}
+                          >
+                            <Workflow className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span>
+                              Durable SLA Engine:{' '}
+                              <span className="font-semibold">
+                                {workflowEventId ? 'Inngest Event Queued' : 'Local Time-Warp Active'}
+                              </span>
+                            </span>
+                          </span>
+                          {translationProviderLabel && (
+                            <span
+                              title={`Raw provider: ${translationProvider}`}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-cobalt/25 bg-cobalt-soft/60 text-cobalt text-[11px] font-medium"
+                            >
+                              <Languages className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>
+                                Translation:{' '}
+                                <span className="font-semibold">{translationProviderLabel}</span>
+                              </span>
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -683,6 +733,9 @@ export default function AuthorityPortal({
                       </div>
                     )}
                   </div>
+
+                  {/* Applicable Criminal & Statutory Provisions (BNS 2023 + Legacy IPC) */}
+                  <StatuteMatchesCard matches={matchedStatutes} />
 
                   {/* BSA Evidence Seal */}
                   <BsaSealCard

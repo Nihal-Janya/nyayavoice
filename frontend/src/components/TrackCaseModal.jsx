@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { AlertTriangle, Check, Loader2, Search, Trash2, X } from 'lucide-react';
-import { fetchComplaintDetail } from '../api/client';
+import { fetchPublicCaseStatus } from '../api/client';
 import {
   clearSavedDeviceCases,
   formatReadableDate,
@@ -20,7 +20,7 @@ export default function TrackCaseModal({
   const [savedCases, setSavedCases] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [caseDetail, setCaseDetail] = useState(null);
+  const [publicStatus, setPublicStatus] = useState(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -30,7 +30,7 @@ export default function TrackCaseModal({
       setQueryId(initialCaseId);
       lookupCase(initialCaseId);
     } else {
-      setCaseDetail(null);
+      setPublicStatus(null);
       setQueryId('');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -54,10 +54,10 @@ export default function TrackCaseModal({
     setLoading(true);
     setError('');
     try {
-      const detail = await fetchComplaintDetail(clean);
-      setCaseDetail(detail);
+      const statusData = await fetchPublicCaseStatus(clean);
+      setPublicStatus(statusData);
     } catch (err) {
-      setCaseDetail(null);
+      setPublicStatus(null);
       setError(err.message || `No case found matching “${clean}”.`);
     } finally {
       setLoading(false);
@@ -69,8 +69,15 @@ export default function TrackCaseModal({
     setSavedCases([]);
   };
 
-  const summary = caseDetail?.complaint;
+  const summary = publicStatus;
   const progress = summary ? getCitizenCaseSteps(summary.status) : null;
+  const relevantDeadline = summary
+    ? summary.status === 'DRAFT_UNSIGNED'
+      ? summary.signature_deadline_at
+      : summary.status === 'RESOLVED' || summary.status === 'SIGNATURE_EXPIRED'
+      ? null
+      : summary.sla_deadline_at
+    : null;
 
   return (
     <AnimatePresence>
@@ -210,6 +217,17 @@ export default function TrackCaseModal({
                     </span>
                     <p className="text-[11px] text-muted">
                       Submitted {formatReadableDate(summary.created_at)}
+                      {relevantDeadline && (
+                        <>
+                          {' '}·{' '}
+                          {summary.status === 'DRAFT_UNSIGNED'
+                            ? `Sign by ${formatReadableDate(relevantDeadline)}`
+                            : `Target deadline ${formatReadableDate(relevantDeadline)}`}
+                        </>
+                      )}
+                      {Number(summary.simulated_hours_elapsed) > 0 && (
+                        <> · Elapsed {Math.round(Number(summary.simulated_hours_elapsed))}h</>
+                      )}
                     </p>
                   </div>
                   <TrackBadge track={summary.statutory_track} plain />

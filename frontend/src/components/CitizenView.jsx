@@ -29,6 +29,7 @@ import {
   TRACK_META,
 } from '../utils/statutes';
 import BsaSealCard from './BsaSealCard';
+import StatuteMatchesCard from './StatuteMatchesCard';
 import HoldToConfirmButton from './motion/HoldToConfirmButton';
 import MagneticButton from './motion/MagneticButton';
 import MorphProgressButton from './motion/MorphProgressButton';
@@ -582,6 +583,12 @@ export default function CitizenView({
                 ))}
               </ol>
             </div>
+
+            {/* Applicable BNS 2023 + Legacy IPC Provisions (Compact Citizen Summary) */}
+            <StatuteMatchesCard
+              compact
+              matches={submittedDetail.matched_statutes || summary.matched_statutes || []}
+            />
 
             {/* Expandable BSA Sec. 63(4) Evidence Seal Drawer */}
             <div className="border-t border-black/10 pt-4">
