@@ -11,12 +11,52 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
+import os
+import re
 from typing import Any
 import uuid
 
 BSA_STATUTE_REFERENCE = "Bharatiya Sakshya Adhiniyam, 2023 — Section 63(4)(c)"
 HASH_ALGORITHM = "SHA-256"
 _CHUNK_SIZE = 65536
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_AUDIO_STORAGE_DIR = _REPO_ROOT / "storage" / "audio"
+_SAFE_COMPLAINT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
+def get_audio_storage_dir() -> Path:
+    """Return the directory where sealed raw audio files are persisted."""
+    custom_dir = os.getenv("NYAYAVOICE_AUDIO_DIR", "").strip()
+    return Path(custom_dir) if custom_dir else DEFAULT_AUDIO_STORAGE_DIR
+
+
+def _resolve_sealed_audio_path(complaint_id: str) -> Path:
+    """Sanitize complaint_id against path traversal and return target .bin path."""
+    if not isinstance(complaint_id, str):
+        raise ValueError("complaint_id must be a string")
+    cleaned = complaint_id.strip()
+    if not _SAFE_COMPLAINT_ID_RE.match(cleaned):
+        raise ValueError(f"Invalid complaint_id for audio storage: {complaint_id!r}")
+    storage_dir = get_audio_storage_dir().resolve()
+    target = (storage_dir / f"{cleaned}.bin").resolve()
+    if target.parent != storage_dir:
+        raise ValueError(f"Resolved audio path escapes storage directory for {complaint_id!r}")
+    return target
+
+
+def get_sealed_audio_path(complaint_id: str) -> Path:
+    """Return the sanitized disk path for a complaint's sealed raw audio file."""
+    return _resolve_sealed_audio_path(complaint_id)
+
+
+def persist_sealed_audio(complaint_id: str, audio_bytes: bytes) -> Path:
+    """Persist raw sealed audio bytes to storage/audio/{complaint_id}.bin."""
+    if not isinstance(audio_bytes, (bytes, bytearray, memoryview)):
+        raise TypeError("audio_bytes must be bytes-like")
+    target = _resolve_sealed_audio_path(complaint_id)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(bytes(audio_bytes))
+    return target
 
 
 @dataclass(frozen=True)

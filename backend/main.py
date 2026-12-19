@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
+import secrets
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -19,9 +22,22 @@ from backend.asr_engine import (
     preload_asr_model,
     transcribe_and_translate,
 )
-from backend.bsa_forensics import seal_audio
+from backend.bsa_forensics import (
+    get_sealed_audio_path,
+    persist_sealed_audio,
+    seal_audio,
+    verify_audio_file,
+)
 from backend.classifier import classify_complaint
 from backend.database import AuditLog, Complaint, SessionLocal, get_db, init_db
+from backend.inngest_client import (
+    EVENT_COMPLAINT_CREATED,
+    EVENT_COMPLAINT_RESOLVED,
+    EVENT_COMPLAINT_SIGNED,
+    EVENT_OFFICER_REFUSED,
+    emit_workflow_event,
+    inngest_client,
+)
 from backend.legal_rules import (
     compute_sla_deadlines,
     evaluate_sla_status,
@@ -41,6 +57,7 @@ from backend.schemas import (
     ComplaintSummary,
     ForensicCertificateResponse,
     HealthResponse,
+    PublicCaseStatusResponse,
     SignComplaintRequest,
     SLATickRequest,
     SLATickResponse,
@@ -48,6 +65,20 @@ from backend.schemas import (
     StatutoryTrack,
     TransitionRequest,
 )
+from backend.workflows import WORKFLOW_FUNCTIONS
+
+logger = logging.getLogger(__name__)
+
+
+def _verify_authority_header(
+    x_authority_passcode: Optional[str] = Header(default=None, alias="X-Authority-Passcode"),
+) -> None:
+    """Optionally enforce X-Authority-Passcode when REQUIRE_AUTHORITY_AUTH=1."""
+    if os.getenv("REQUIRE_AUTHORITY_AUTH", "0").strip() != "1":
+        return
+    expected = os.getenv("AUTHORITY_PASSCODE", "auth@3241")
+    if not x_authority_passcode or not secrets.compare_digest(x_authority_passcode.strip(), expected):
+        raise HTTPException(status_code=401, detail="Invalid or missing authority passcode.")
 
 
 def _to_aware_utc(dt: Optional[datetime]) -> Optional[datetime]:
@@ -189,6 +220,10 @@ def _seed_demo_complaints() -> None:
                 classification_confidence=cls_res.confidence,
                 classification_reason=cls_res.reasoning,
                 matched_sections_json=json.dumps(cls_res.applicable_sections),
+                matched_statutes_json=json.dumps(
+                    list(getattr(cls_res, "matched_statute_details", None) or [])
+                ),
+                translation_provider="demo-seed",
                 legal_draft=draft_res.get("draft_text", ""),
                 is_woman_victim=sample["is_woman_victim"],
                 informant_name=sample["informant_name"],
@@ -216,6 +251,12 @@ def _seed_demo_complaints() -> None:
 async def lifespan(app: FastAPI):  # noqa: ARG001
     init_db()
     _seed_demo_complaints()
+    try:
+        from backend.vector_store import get_vector_store
+
+        get_vector_store()
+    except Exception as exc:
+        logger.warning("Legal vector store warm-up skipped: %s", exc)
     if not is_mock_asr_enabled():
         preload_asr_model()
     yield
@@ -235,6 +276,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+try:
+    import inngest.fast_api
+
+    inngest.fast_api.serve(app, inngest_client, WORKFLOW_FUNCTIONS)
+except Exception as exc:
+    logger.warning("Inngest FastAPI serve mount skipped: %s", exc)
 
 
 # 1. Health & Config
@@ -267,9 +315,11 @@ async def create_complaint(
     informant_name: Optional[str] = Form(default=None),
     is_woman_victim: bool = Form(default=False),
     is_efir_signed: bool = Form(default=False),
+    demo_fast_mode: bool = Form(default=False),
     track_override: Optional[StatutoryTrack] = Form(default=None),
     db: Session = Depends(get_db),
 ) -> ComplaintCreateResponse:
+    complaint_id = f"NV-{uuid.uuid4().hex[:10].upper()}"
     audio_bytes: Optional[bytes] = None
     filename: Optional[str] = None
     mime_type: Optional[str] = None
@@ -291,6 +341,7 @@ async def create_complaint(
             )
             bsa_cert_dict = cert.to_dict()
             audio_sha256 = cert.sha256_hash
+            persist_sealed_audio(complaint_id, audio_bytes)
 
     if audio_bytes is None and (text_input is None or not text_input.strip()):
         raise HTTPException(status_code=400, detail="Provide either an audio file or non-empty complaint text.")
@@ -304,6 +355,9 @@ async def create_complaint(
     raw_transcript = asr_res.transcript_native or (text_input or "")
     translated_text = asr_res.transcript_en or raw_transcript
     detected_language = asr_res.detected_language or (language if language != "auto" else "en")
+    translation_provider = getattr(asr_res, "translation_provider", None) or (
+        "mock-translator" if asr_res.is_mock else "whisper-local"
+    )
 
     cls_res = classify_complaint(
         f"{translated_text}\n{raw_transcript}",
@@ -311,13 +365,13 @@ async def create_complaint(
         metadata={"is_woman_victim": is_woman_victim, "source_device": source_device},
     )
     track = track_override.value if track_override is not None else cls_res.statutory_track
+    matched_statutes = list(getattr(cls_res, "matched_statute_details", None) or [])
 
     pii_res = mask_pii(translated_text, track=track)
     now_utc = _now_aware_utc()
     initial_status = get_initial_status(track, is_efir_signed=is_efir_signed)
     deadlines = compute_sla_deadlines(track, created_at=now_utc, status=initial_status)
 
-    complaint_id = f"NV-{uuid.uuid4().hex[:10].upper()}"
     draft_res = generate_legal_draft(
         track,
         {
@@ -349,6 +403,8 @@ async def create_complaint(
         classification_confidence=cls_res.confidence,
         classification_reason=cls_res.reasoning,
         matched_sections_json=json.dumps(cls_res.applicable_sections),
+        matched_statutes_json=json.dumps(matched_statutes),
+        translation_provider=translation_provider,
         legal_draft=draft_res.get("draft_text", ""),
         is_woman_victim=is_woman_victim or cls_res.woman_officer_required,
         informant_name=informant_name,
@@ -374,9 +430,25 @@ async def create_complaint(
             "mock_asr": asr_res.is_mock,
             "audio_sha256": audio_sha256,
             "redaction_count": pii_res.redaction_count,
+            "translation_provider": translation_provider,
         },
     )
     db.commit()
+
+    workflow_event_id = emit_workflow_event(
+        EVENT_COMPLAINT_CREATED,
+        {
+            "complaint_id": complaint_id,
+            "statutory_track": track,
+            "status": initial_status,
+            "created_at_iso": now_utc.isoformat(),
+            "demo_fast_mode": demo_fast_mode,
+        },
+    )
+    if workflow_event_id:
+        complaint.workflow_event_id = workflow_event_id
+        db.commit()
+
     db.refresh(complaint)
 
     return ComplaintCreateResponse(
@@ -386,6 +458,9 @@ async def create_complaint(
         masked_text=pii_res.masked_text,
         pii_entities=pii_res.findings,
         matched_sections=cls_res.applicable_sections,
+        matched_statutes=matched_statutes,
+        translation_provider=complaint.translation_provider,
+        workflow_event_id=complaint.workflow_event_id,
         classification_reason=cls_res.reasoning,
         legal_draft=complaint.legal_draft,
         is_woman_victim=complaint.is_woman_victim,
@@ -394,7 +469,12 @@ async def create_complaint(
 
 
 # 3. List Complaints
-@app.get("/api/complaints", response_model=ComplaintListResponse, tags=["complaints"])
+@app.get(
+    "/api/complaints",
+    response_model=ComplaintListResponse,
+    tags=["complaints"],
+    dependencies=[Depends(_verify_authority_header)],
+)
 def list_complaints(
     track: Optional[StatutoryTrack] = Query(default=None),
     status: Optional[ComplaintStatus] = Query(default=None),
@@ -413,8 +493,35 @@ def list_complaints(
     return ComplaintListResponse(total=total, items=[_complaint_to_summary(r) for r in rows])
 
 
+# 3b. Privacy-Safe Citizen Status Lookup (Zero Transcript / Zero PII)
+@app.get(
+    "/api/complaints/{complaint_id}/public-status",
+    response_model=PublicCaseStatusResponse,
+    tags=["complaints"],
+)
+def get_public_case_status(complaint_id: str, db: Session = Depends(get_db)) -> PublicCaseStatusResponse:
+    c = db.query(Complaint).filter(Complaint.id == complaint_id).first()
+    if c is None:
+        raise HTTPException(status_code=404, detail=f"Complaint {complaint_id} not found.")
+
+    return PublicCaseStatusResponse(
+        id=c.id,
+        created_at=c.created_at,
+        statutory_track=StatutoryTrack(c.statutory_track),
+        status=ComplaintStatus(c.status),
+        signature_deadline_at=c.signature_deadline_at,
+        sla_deadline_at=c.sla_deadline_at,
+        simulated_hours_elapsed=c.simulated_hours_elapsed,
+    )
+
+
 # 4. Get Complaint Detail + Audit Logs
-@app.get("/api/complaints/{complaint_id}", response_model=ComplaintDetailResponse, tags=["complaints"])
+@app.get(
+    "/api/complaints/{complaint_id}",
+    response_model=ComplaintDetailResponse,
+    tags=["complaints"],
+    dependencies=[Depends(_verify_authority_header)],
+)
 def get_complaint(complaint_id: str, db: Session = Depends(get_db)) -> ComplaintDetailResponse:
     c = db.query(Complaint).filter(Complaint.id == complaint_id).first()
     if c is None:
@@ -441,6 +548,9 @@ def get_complaint(complaint_id: str, db: Session = Depends(get_db)) -> Complaint
         translated_text=c.translated_text,
         pii_entities=_json_loads(c.pii_entities_json, []),
         matched_sections=_json_loads(c.matched_sections_json, []),
+        matched_statutes=_json_loads(c.matched_statutes_json, []),
+        translation_provider=c.translation_provider,
+        workflow_event_id=c.workflow_event_id,
         classification_reason=c.classification_reason,
         legal_draft=c.legal_draft,
         is_woman_victim=c.is_woman_victim,
@@ -507,6 +617,14 @@ def sign_complaint(
     if not res["success"]:
         raise HTTPException(status_code=409, detail=res["reason"])
 
+    emit_workflow_event(
+        EVENT_COMPLAINT_SIGNED,
+        {
+            "complaint_id": c.id,
+            "signed_at_iso": (_to_aware_utc(c.signed_at) or sim_now).isoformat(),
+        },
+    )
+
     return ComplaintActionResponse(
         id=c.id,
         previous_status=prev_status,
@@ -520,7 +638,12 @@ def sign_complaint(
 
 
 # 6. Statutory Transition (Prelim Enquiry 14D / Escalate L2 / Escalate SP / Resolve)
-@app.post("/api/complaints/{complaint_id}/transition", response_model=ComplaintActionResponse, tags=["complaints"])
+@app.post(
+    "/api/complaints/{complaint_id}/transition",
+    response_model=ComplaintActionResponse,
+    tags=["complaints"],
+    dependencies=[Depends(_verify_authority_header)],
+)
 def transition_complaint(
     complaint_id: str,
     payload: TransitionRequest,
@@ -575,6 +698,25 @@ def transition_complaint(
     db.commit()
     db.refresh(c)
 
+    if payload.officer_refused or c.status == ComplaintStatus.ESCALATED_SP.value:
+        emit_workflow_event(
+            EVENT_OFFICER_REFUSED,
+            {
+                "complaint_id": c.id,
+                "actor": payload.actor,
+                "reason": payload.reason,
+            },
+        )
+    if c.status == ComplaintStatus.RESOLVED.value:
+        emit_workflow_event(
+            EVENT_COMPLAINT_RESOLVED,
+            {
+                "complaint_id": c.id,
+                "resolved_at_iso": now_utc.isoformat(),
+                "target_status": c.status,
+            },
+        )
+
     return ComplaintActionResponse(
         id=c.id,
         previous_status=prev_status,
@@ -588,7 +730,12 @@ def transition_complaint(
 
 
 # 7. SLA Check / Time-Tick Simulator
-@app.post("/api/sla/tick", response_model=SLATickResponse, tags=["sla"])
+@app.post(
+    "/api/sla/tick",
+    response_model=SLATickResponse,
+    tags=["sla"],
+    dependencies=[Depends(_verify_authority_header)],
+)
 def sla_tick(
     payload: Optional[SLATickRequest] = None,
     db: Session = Depends(get_db),
@@ -664,6 +811,7 @@ def sla_tick(
     "/api/complaints/{complaint_id}/forensics",
     response_model=ForensicCertificateResponse,
     tags=["forensics"],
+    dependencies=[Depends(_verify_authority_header)],
 )
 def get_forensic_certificate(
     complaint_id: str,
@@ -684,13 +832,43 @@ def get_forensic_certificate(
             certificate=None,
         )
 
+    disk_verified: Optional[bool] = None
+    disk_reason: Optional[str] = None
+    try:
+        audio_path = get_sealed_audio_path(c.id)
+        if audio_path.is_file():
+            disk_res = verify_audio_file(
+                file_path=audio_path,
+                expected_sha256=c.audio_sha256,
+                certificate_id=cert.get("certificate_id"),
+            )
+            disk_verified = disk_res.verified
+            if not disk_res.verified:
+                disk_reason = (
+                    "TAMPER DETECTED: SHA-256 digest of sealed audio file on disk "
+                    f"({disk_res.actual_hash[:12]}...) does not match sealed record."
+                )
+    except ValueError:
+        disk_verified = False
+        disk_reason = "Invalid complaint identifier for sealed audio verification."
+
+    if disk_verified is False:
+        return ForensicCertificateResponse(
+            complaint_id=c.id,
+            audio_sha256=c.audio_sha256,
+            verified=False,
+            verification_reason=disk_reason or "Sealed audio file integrity verification failed.",
+            certificate=cert,
+        )
+
     if expected_hash:
         matches = expected_hash.strip().lower() == c.audio_sha256.lower()
-        reason = (
-            "SHA-256 hash matches sealed BSA Sec. 63(4)(c) certificate."
-            if matches
-            else "SHA-256 hash mismatch against sealed BSA Sec. 63(4)(c) certificate."
-        )
+        if matches and disk_verified is True:
+            reason = "SHA-256 hash matches sealed BSA Sec. 63(4)(c) certificate and disk audio bytes."
+        elif matches:
+            reason = "SHA-256 hash matches sealed BSA Sec. 63(4)(c) certificate."
+        else:
+            reason = "SHA-256 hash mismatch against sealed BSA Sec. 63(4)(c) certificate."
         return ForensicCertificateResponse(
             complaint_id=c.id,
             audio_sha256=c.audio_sha256,
@@ -701,12 +879,16 @@ def get_forensic_certificate(
 
     cert_hash = (cert.get("sha256_hash") or "").lower()
     matches = cert_hash == c.audio_sha256.lower()
+    if matches and disk_verified is True:
+        reason = "BSA Sec. 63(4)(c) forensic certificate verified against sealed audio bytes on disk."
+    elif matches:
+        reason = "BSA Sec. 63(4)(c) forensic certificate present and intact."
+    else:
+        reason = "Stored certificate hash mismatch."
     return ForensicCertificateResponse(
         complaint_id=c.id,
         audio_sha256=c.audio_sha256,
         verified=matches,
-        verification_reason="BSA Sec. 63(4)(c) forensic certificate present and intact."
-        if matches
-        else "Stored certificate hash mismatch.",
+        verification_reason=reason,
         certificate=cert,
     )

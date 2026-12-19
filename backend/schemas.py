@@ -77,6 +77,9 @@ class ComplaintCreateResponse(BaseModel):
     masked_text: str
     pii_entities: List[Dict[str, Any]] = Field(default_factory=list)
     matched_sections: List[str] = Field(default_factory=list)
+    matched_statutes: List[Dict[str, Any]] = Field(default_factory=list)
+    translation_provider: Optional[str] = None
+    workflow_event_id: Optional[str] = None
     classification_reason: str
     legal_draft: str
     is_woman_victim: bool = False
@@ -90,6 +93,9 @@ class ComplaintDetailResponse(BaseModel):
     translated_text: str
     pii_entities: List[Dict[str, Any]] = Field(default_factory=list)
     matched_sections: List[str] = Field(default_factory=list)
+    matched_statutes: List[Dict[str, Any]] = Field(default_factory=list)
+    translation_provider: Optional[str] = None
+    workflow_event_id: Optional[str] = None
     classification_reason: str
     legal_draft: str
     is_woman_victim: bool = False
@@ -98,6 +104,18 @@ class ComplaintDetailResponse(BaseModel):
     signed_at: Optional[datetime] = None
     bsa_certificate: Optional[Dict[str, Any]] = None
     audit_logs: List[AuditLogEntry] = Field(default_factory=list)
+
+
+class PublicCaseStatusResponse(BaseModel):
+    """Privacy-safe citizen lookup payload containing zero transcript or PII."""
+
+    id: str
+    created_at: datetime
+    statutory_track: StatutoryTrack
+    status: ComplaintStatus
+    signature_deadline_at: Optional[datetime] = None
+    sla_deadline_at: Optional[datetime] = None
+    simulated_hours_elapsed: float = 0.0
 
 
 class ComplaintListResponse(BaseModel):

@@ -17,6 +17,7 @@ from sqlalchemy import (
     Text,
     create_engine,
     event,
+    text,
 )
 from sqlalchemy.orm import Session, declarative_base, relationship, sessionmaker
 
@@ -55,6 +56,9 @@ class Complaint(Base):
     classification_confidence = Column(Float, default=1.0, nullable=False)
     classification_reason = Column(Text, default="", nullable=False)
     matched_sections_json = Column(Text, default="[]", nullable=False)
+    matched_statutes_json = Column(Text, default="[]", nullable=True)
+    translation_provider = Column(String(64), nullable=True)
+    workflow_event_id = Column(String(128), nullable=True)
     legal_draft = Column(Text, default="", nullable=False)
 
     is_woman_victim = Column(Boolean, default=False, nullable=False)
@@ -104,9 +108,29 @@ def _prevent_audit_log_delete(mapper, connection, target) -> None:  # noqa: ARG0
     raise ValueError("AuditLog is append-only and cannot be deleted.")
 
 
+_COMPLAINT_MIGRATIONS: tuple[tuple[str, str], ...] = (
+    ("matched_statutes_json", "TEXT DEFAULT '[]'"),
+    ("translation_provider", "VARCHAR(64)"),
+    ("workflow_event_id", "VARCHAR(128)"),
+)
+
+
+def _auto_migrate_sqlite_columns() -> None:
+    """Add new nullable/defaulted Complaint columns to existing SQLite databases."""
+    if engine.dialect.name != "sqlite":
+        return
+    with engine.begin() as conn:
+        rows = conn.execute(text("PRAGMA table_info(complaints)")).fetchall()
+        existing_cols = {str(row[1]) for row in rows}
+        for col_name, col_def in _COMPLAINT_MIGRATIONS:
+            if col_name not in existing_cols:
+                conn.execute(text(f"ALTER TABLE complaints ADD COLUMN {col_name} {col_def}"))
+
+
 def init_db() -> None:
-    """Create all tables if they do not exist."""
+    """Create all tables if they do not exist and apply additive SQLite migrations."""
     Base.metadata.create_all(bind=engine)
+    _auto_migrate_sqlite_columns()
 
 
 def get_db() -> Generator[Session, None, None]:
