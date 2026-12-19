@@ -1,0 +1,788 @@
+[
+  {
+    "id": "BNS_303_2",
+    "code": "BNS Sec. 303(2)",
+    "legacy_ipc": "IPC Sec. 379",
+    "title": "Theft",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Dishonestly taking any movable property out of the possession of another person without their consent. Covers general theft of phones, wallets, bicycles, motorcycles, cash, luggage, or merchandise.",
+    "punishment": "Imprisonment up to 3 years, or fine, or both (community service for first-time theft of property valued under Rs. 5,000 if returned)",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["theft", "stolen", "stole", "steal", "pickpocket", "bicycle stolen", "bike stolen", "motorcycle stolen", "wallet stolen", "bag stolen", "missing phone", "movable property", "lift", "shoplifting", "lost wallet taken", "luggage stolen", "railway station theft", "bus stand theft", "auto theft", "vehicle theft", "laptop stolen"],
+    "examples": [
+      "Someone stole my motorcycle parked outside the office",
+      "My wallet and mobile phone were stolen from my bag at the railway station",
+      "Thief took cash and laptop from my shop counter"
+    ]
+  },
+  {
+    "id": "BNS_305",
+    "code": "BNS Sec. 305",
+    "legacy_ipc": "IPC Sec. 380",
+    "title": "Theft in a Dwelling House, Means of Transportation, or Place of Worship",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Committing theft inside any building, tent, or vessel used as a human dwelling, custody of property, parked vehicle/train/bus, or place of worship. Applies to house burglary thefts and breaking into homes to steal valuables.",
+    "punishment": "Imprisonment up to 7 years and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["house burglary", "burglary", "dwelling house", "home theft", "house theft", "broke into house", "broke into my home", "broke into apartment", "flat burglary", "jewellery stolen from home", "gold stolen from cupboard", "safe broken", "almirah broken", "locked house broken", "lock broken", "house broken into", "stolen from bedroom", "residence theft", "temple theft", "shop break in"],
+    "examples": [
+      "Burglars broke the lock of my house and stole gold jewellery and cash while we were away",
+      "Someone broke into my apartment at night and took laptops and valuables from the bedroom",
+      "House burglary reported after unknown persons entered our locked dwelling home and emptied the cupboard"
+    ]
+  },
+  {
+    "id": "BNS_304",
+    "code": "BNS Sec. 304",
+    "legacy_ipc": "IPC Sec. 379 / 390 (New standalone offence)",
+    "title": "Snatching",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "New standalone offence introduced in BNS 2023. Theft amounts to snatching if the offender suddenly, quickly, or forcibly seizes, secures, grabs, or takes away any movable property such as a mobile phone, gold chain, or handbag from a person.",
+    "punishment": "Imprisonment up to 3 years and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["snatching", "snatched", "phone snatching", "mobile snatched", "phone snatched", "chain snatching", "gold chain snatched", "bag snatched", "purse snatched", "bike borne snatchers", "grabbed phone", "forcibly grabbed", "suddenly seized", "riding away with phone", "scooter snatchers", "snatcher", "snatch", "handbag pulled", "majestic snatching"],
+    "examples": [
+      "Two men on a bike suddenly snatched my phone from my hand while I was walking near Majestic",
+      "Chain snatching near the bus stop where a rider forcibly grabbed my gold chain and sped away",
+      "My handbag was snatched right out of my shoulder by a passing scooter rider"
+    ]
+  },
+  {
+    "id": "BNS_309",
+    "code": "BNS Sec. 309",
+    "legacy_ipc": "IPC Sec. 392",
+    "title": "Robbery",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Aggravated theft or extortion involving death, hurt, wrongful restraint, or fear of instant death, instant hurt, or instant wrongful restraint during or while fleeing after taking property. Higher penalty for highway robbery between sunset and sunrise.",
+    "punishment": "Rigorous imprisonment up to 10 years and fine (up to 14 years for highway robbery at night)",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["robbery", "robbed", "mugged", "mugging", "loot", "looted", "armed robbery", "knife point", "gunpoint", "highway robbery", "beaten and robbed", "threatened and took wallet", "forced to hand over cash", "dacoity", "gang robbery", "violent theft", "waylaid"],
+    "examples": [
+      "Three men stopped my car on the highway at night and robbed my wallet and watch at knifepoint",
+      "I was beaten and mugged in an alley and they took all my cash and phone"
+    ]
+  },
+  {
+    "id": "BNS_308",
+    "code": "BNS Sec. 308",
+    "legacy_ipc": "IPC Sec. 384",
+    "title": "Extortion",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Intentionally putting any person in fear of injury (to them or another) and thereby dishonestly inducing the person to deliver property, valuable security, money, or digital assets. Covers blackmail, sextortion, and protection money demands.",
+    "punishment": "Imprisonment up to 7 years, or fine, or both (up to 10 years if fear of death/grievous hurt)",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["extortion", "extort", "blackmail", "blackmailing", "ransom", "protection money", "hafta", "sextortion", "demanding money", "threatening to leak photos", "threat to release video", "pay or else", "coerced payment", "demanded lakhs", "forceful money demand"],
+    "examples": [
+      "Unknown caller is blackmailing me and demanding Rs 50,000 threatening to leak private photos",
+      "Local goons are demanding monthly protection money from my shop owner under threats"
+    ]
+  },
+  {
+    "id": "BNS_318_4",
+    "code": "BNS Sec. 318(4)",
+    "legacy_ipc": "IPC Sec. 420",
+    "title": "Cheating and Dishonestly Inducing Delivery of Property",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Deceiving a person and dishonestly inducing them to deliver money, property, OTP, bank transfer, or execute a valuable security. Widely applied to online bank cheating, UPI/OTP scams, fake investment schemes, job frauds, and commercial cheating.",
+    "punishment": "Imprisonment up to 7 years and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["cheating", "fraud", "online bank cheating", "bank fraud", "upi scam", "otp fraud", "phishing", "scam", "scammed", "cyber fraud", "financial fraud", "money transferred fraudulently", "fake bank call", "debited from bank account", "kyc scam", "investment scam", "ponzi", "fake job offer", "loan app scam", "cheated", "commercial dispute", "swindled", "con artist", "deceived"],
+    "examples": [
+      "Online bank cheating where caller tricked me into sharing OTP and drained Rs 1.2 lakh from my account",
+      "I was scammed via a fake UPI link and money was fraudulently debited from my bank account",
+      "Someone committed fraud and cheating in a commercial investment scheme and disappeared with my savings"
+    ]
+  },
+  {
+    "id": "BNS_316",
+    "code": "BNS Sec. 316",
+    "legacy_ipc": "IPC Sec. 406",
+    "title": "Criminal Breach of Trust",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Dishonestly misappropriating, converting to personal use, or refusing to return property or funds entrusted to someone in a fiduciary, employment, partnership, or agency capacity.",
+    "punishment": "Imprisonment up to 5 years, or fine, or both (up to 7 years for clerk/servant; up to 10 years/life for public servant/banker)",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["criminal breach of trust", "breach of trust", "misappropriation", "embezzlement", "entrusted money", "refused to return", "partner stole funds", "accountant siphoned", "security deposit not returned", "stridhan withheld", "agent kept money", "company funds diverted", "fiduciary"],
+    "examples": [
+      "My business partner misappropriated Rs 8 lakhs entrusted to the joint account",
+      "Employee siphoned off customer payments collected on behalf of the company"
+    ]
+  },
+  {
+    "id": "BNS_336",
+    "code": "BNS Sec. 336",
+    "legacy_ipc": "IPC Sec. 465",
+    "title": "Forgery",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Making a false document or false electronic record with intent to cause damage, support a false claim, commit fraud, or induce someone to part with property or enter an agreement.",
+    "punishment": "Imprisonment up to 2 years, or fine, or both (up to 7 years for valuable security or cheating)",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["forgery", "forged", "fake signature", "counterfeit document", "fake sale deed", "fabricated record", "fake certificate", "forged cheque", "tampered document", "fake stamp", "false electronic record", "forged letter", "property paper forged", "id card forged"],
+    "examples": [
+      "My brother forged my signature on a property sale deed to transfer land illegally",
+      "Fake experience certificates and tampered salary slips were submitted for fraud"
+    ]
+  },
+  {
+    "id": "BNS_115_2",
+    "code": "BNS Sec. 115(2)",
+    "legacy_ipc": "IPC Sec. 323",
+    "title": "Voluntarily Causing Hurt",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Intentionally causing bodily pain, disease, or infirmity (simple physical injury such as slapping, punching, kicking, or pushing) without dangerous weapons or grievous harm.",
+    "punishment": "Imprisonment up to 1 year, or fine up to Rs. 10,000, or both",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["hurt", "minor hurt", "simple hurt", "slapped", "punched", "kicked", "beaten up", "physical assault", "hit me", "brawl", "fight", "bruises", "pushed", "attacked me", "neighbour hit", "scuffle", "assault"],
+    "examples": [
+      "My neighbour punched and slapped me during a parking argument causing bruises",
+      "A group of men pushed and kicked me outside the market leaving minor injuries"
+    ]
+  },
+  {
+    "id": "BNS_117_2",
+    "code": "BNS Sec. 117(2)",
+    "legacy_ipc": "IPC Sec. 325",
+    "title": "Voluntarily Causing Grievous Hurt",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Intentionally causing severe bodily harm including bone fracture, dislocation, permanent loss of sight/hearing/limb, facial disfigurement, or injury endangering life.",
+    "punishment": "Imprisonment up to 7 years and fine",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["grievous hurt", "fracture", "broken bone", "broken arm", "broken leg", "dislocated", "tooth knocked out", "severe injury", "hospitalised", "bleeding head", "permanent damage", "loss of sight", "beaten badly", "icu", "severe beating", "concussion"],
+    "examples": [
+      "Attackers beat him so badly his left arm fractured and he was admitted to hospital",
+      "Assailant broke my jaw and knocked out two teeth during an assault"
+    ]
+  },
+  {
+    "id": "BNS_118",
+    "code": "BNS Sec. 118",
+    "legacy_ipc": "IPC Sec. 324 / 326",
+    "title": "Voluntarily Causing Hurt or Grievous Hurt by Dangerous Weapons or Means",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Causing hurt or grievous hurt using any instrument for shooting, stabbing, cutting, fire, heated substance, poison, or corrosive substance (e.g., knife, iron rod, machete, broken bottle, or blunt deadly weapon).",
+    "punishment": "Hurt: up to 3 years or fine up to Rs. 20,000 or both; Grievous hurt: life imprisonment or 1 to 10 years and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["knife", "stabbed", "stabbing", "weapon", "iron rod", "machete", "sword", "bottle attack", "dangerous weapon", "blade", "axe", "slashed", "cut with knife", "hit with rod", "hit with stick", "armed attack", "blood loss", "gunshot"],
+    "examples": [
+      "A man attacked me with a knife and slashed my shoulder during an argument",
+      "Two attackers hit him on the head with an iron rod causing heavy bleeding"
+    ]
+  },
+  {
+    "id": "BNS_126_127",
+    "code": "BNS Sec. 126–127",
+    "legacy_ipc": "IPC Sec. 341–342",
+    "title": "Wrongful Restraint and Wrongful Confinement",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Wrongful restraint (Sec. 126) voluntarily obstructs a person from proceeding in a lawful direction; wrongful confinement (Sec. 127) traps or locks a person within circumscribed limits preventing them from leaving.",
+    "punishment": "Restraint: up to 1 month or fine up to Rs. 5,000; Confinement: up to 1 year or fine up to Rs. 5,000",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["wrongful restraint", "wrongful confinement", "locked in room", "trapped inside", "blocked my way", "stopped me from leaving", "held hostage", "confined", "detained illegally", "shut inside", "blocked gate", "prevented from moving", "locked me up"],
+    "examples": [
+      "Landlord locked me inside my rented room and refused to let me exit",
+      "Group of men blocked my car on the road and prevented me from driving away"
+    ]
+  },
+  {
+    "id": "BNS_351",
+    "code": "BNS Sec. 351",
+    "legacy_ipc": "IPC Sec. 506",
+    "title": "Criminal Intimidation",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Threatening another person with injury to their person, reputation, or property (or to someone they care about) with intent to cause alarm or compel an act they are not legally bound to perform. Enhanced penalty for threats of death or grievous hurt.",
+    "punishment": "Up to 2 years or fine or both (up to 7 years if threat is to cause death, grievous hurt, or destruction by fire)",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["criminal intimidation", "threat", "threatened", "death threat", "threat to kill", "will kill you", "intimidation", "threatened my family", "threatening call", "threatening message", "warned me", "consequences", "burn down", "destroy reputation", "abuse and threat", "life threat"],
+    "examples": [
+      "My neighbour issued a death threat saying he will kill my family if I file a complaint",
+      "Received threatening phone calls warning me of dire consequences"
+    ]
+  },
+  {
+    "id": "BNS_74",
+    "code": "BNS Sec. 74",
+    "legacy_ipc": "IPC Sec. 354",
+    "title": "Assault or Criminal Force to Woman with Intent to Outrage Modesty",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Assaulting or using criminal force against a woman intending or knowing it is likely to outrage her modesty. Includes groping, grabbing, forcible physical contact, and molestation in public or private places. Mandates recording by a woman police officer under BNSS Sec. 173(1) Proviso.",
+    "punishment": "Imprisonment from 1 to 5 years and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["outraging modesty", "outrage modesty", "molestation", "molested", "groped", "groping", "inappropriate touching", "grabbed woman", "misbehaved on bus", "metro molestation", "public transport harassment", "man grabbed my hand", "assault on woman", "eve teasing", "forcibly touched"],
+    "examples": [
+      "A stranger molested and groped me inside the crowded metro train",
+      "Man forcibly grabbed my arm and tried to outrage my modesty near the bus stand"
+    ]
+  },
+  {
+    "id": "BNS_75",
+    "code": "BNS Sec. 75",
+    "legacy_ipc": "IPC Sec. 354A",
+    "title": "Sexual Harassment",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Criminal offence of unwelcome physical contact and explicit sexual overtures, demand or request for sexual favours, showing pornography against a woman's will, or making sexually coloured remarks. Mandates woman police officer statement recording.",
+    "punishment": "Up to 3 years rigorous imprisonment and/or fine (up to 1 year for sexually coloured remarks)",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["sexual harassment", "sexual advances", "unwelcome physical contact", "sexually coloured remarks", "showing pornography", "sent obscene video", "sexual favour", "sexual favor", "indecent demand", "sexual misconduct", "obscene message", "dirty talk", "explicit photo"],
+    "examples": [
+      "A man repeatedly sent obscene videos and made sexually coloured remarks to me",
+      "Stranger made unwelcome physical contact and demanded sexual favours on the street"
+    ]
+  },
+  {
+    "id": "BNS_77",
+    "code": "BNS Sec. 77",
+    "legacy_ipc": "IPC Sec. 354C",
+    "title": "Voyeurism",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Watching, capturing, or disseminating images or videos of a woman engaging in a private act where she reasonably expects privacy (e.g., hidden camera in changing room, washroom, hostel, or hotel). Mandates woman officer recording.",
+    "punishment": "First conviction: 1 to 3 years and fine; repeat conviction: 3 to 7 years and fine",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["voyeurism", "hidden camera", "spy camera", "peeping", "recording in washroom", "changing room camera", "bathroom camera", "secretly filmed", "filmed privately", "private video leaked", "recorded while bathing", "hotel room camera", "trial room"],
+    "examples": [
+      "Discovered a hidden spy camera recording inside the trial room at a clothing store",
+      "Neighbour secretly filmed through my bathroom window and circulated the private image"
+    ]
+  },
+  {
+    "id": "BNS_78",
+    "code": "BNS Sec. 78",
+    "legacy_ipc": "IPC Sec. 354D",
+    "title": "Stalking",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Following a woman and repeatedly contacting or attempting to contact her to foster personal interaction despite clear disinterest, OR monitoring a woman's use of the internet, email, social media, or electronic communication (cyberstalking). Mandates woman police officer recording under BNSS Sec. 173(1) Proviso.",
+    "punishment": "First conviction: up to 3 years and fine; repeat conviction: up to 5 years and fine",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["stalking", "stalker", "stalking me", "following me", "followed me home", "cyberstalking", "cyber stalking", "monitoring social media", "tracking my location", "repeated calls", "repeated messages", "waiting outside my house", "waiting outside office", "following daily", "won't leave me alone", "chasing me", "railway station stalking", "harassing on instagram", "fake accounts messaging"],
+    "examples": [
+      "A man has been stalking me daily and following me home from the railway station despite clear refusal",
+      "Ex-acquaintance is cyberstalking my social media accounts and repeatedly calling from unknown numbers",
+      "Someone keeps waiting outside my apartment gate and tracking my commute every evening"
+    ]
+  },
+  {
+    "id": "BNS_79",
+    "code": "BNS Sec. 79",
+    "legacy_ipc": "IPC Sec. 509",
+    "title": "Word, Gesture or Act Intended to Insult the Modesty of a Woman",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Uttering any word, making any sound or gesture, exhibiting an object intending it to be heard/seen by a woman to insult her modesty, or intruding upon her privacy. Mandates woman police officer recording.",
+    "punishment": "Simple imprisonment up to 3 years and fine",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["insulting modesty", "vulgar gesture", "catcalling", "obscene comments", "lewd remarks", "abuse woman", "verbal harassment", "indecent gesture", "whistling", "passing comments", "intruding privacy", "filthy language against woman", "street harassment"],
+    "examples": [
+      "Men standing near the corner shouted obscene comments and made vulgar gestures at women walking past",
+      "Neighbour used filthy words and indecent gestures intended to insult my modesty"
+    ]
+  },
+  {
+    "id": "BNS_63_64",
+    "code": "BNS Sec. 63–64",
+    "legacy_ipc": "IPC Sec. 375–376",
+    "title": "Rape and Punishment for Rape",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Non-consensual sexual intercourse or penetration defined under BNS Sec. 63 and punishable under Sec. 64. Strictly cognizable and non-bailable; mandates immediate Zero FIR, medical examination, and statement recording by a woman police officer under BNSS Sec. 173(1) Proviso.",
+    "punishment": "Rigorous imprisonment not less than 10 years, extending to imprisonment for life, and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["rape", "sexual assault", "gang rape", "forced sex", "non-consensual", "drugged and assaulted", "raped", "violated", "sexual violence", "assaulted at night", "forced intercourse", "statutory rape", "minor sexual assault"],
+    "examples": [
+      "Reporting a serious sexual assault and rape incident requiring immediate woman officer FIR recording",
+      "Victim was drugged and sexually assaulted requiring urgent medical examination and Zero FIR"
+    ]
+  },
+  {
+    "id": "BNS_85_86",
+    "code": "BNS Sec. 85–86",
+    "legacy_ipc": "IPC Sec. 498A",
+    "title": "Cruelty by Husband or Relatives / Domestic Violence",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Subjecting a married woman to physical or mental cruelty likely to drive her to suicide or cause grave injury, or harassment aimed at coercing unlawful dowry demands. Mandates woman officer sensitivity and can involve structured reconciliation/enquiry where appropriate.",
+    "punishment": "Imprisonment up to 3 years and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": true,
+    "keywords": ["domestic violence", "cruelty", "husband beating", "in-laws harassment", "dowry harassment", "498a", "tortured for dowry", "marital abuse", "wife beating", "mental cruelty", "husband threatened", "kicked out of home", "dowry demand", "physical abuse by husband"],
+    "examples": [
+      "My husband and in-laws have been beating and mentally harassing me for additional dowry money",
+      "Reporting ongoing domestic violence and cruelty at my matrimonial home"
+    ]
+  },
+  {
+    "id": "BNS_80",
+    "code": "BNS Sec. 80",
+    "legacy_ipc": "IPC Sec. 304B",
+    "title": "Dowry Death",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Where the death of a woman is caused by burns, bodily injury, or occurs under unnatural circumstances within 7 years of marriage and soon before her death she was subjected to cruelty or harassment in connection with any demand for dowry.",
+    "punishment": "Imprisonment not less than 7 years, which may extend to imprisonment for life",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["dowry death", "bride burning", "unnatural death wife", "died within 7 years marriage", "dowry murder", "suspicious death bride", "killed for dowry", "burn injuries wife", "hanged for dowry", "dowry suicide"],
+    "examples": [
+      "My sister died under suspicious circumstances with burn injuries within 3 years of marriage after dowry demands",
+      "Complaint of dowry death after continuous harassment by husband's family"
+    ]
+  },
+  {
+    "id": "BNS_124",
+    "code": "BNS Sec. 124",
+    "legacy_ipc": "IPC Sec. 326A",
+    "title": "Voluntarily Causing Grievous Hurt by Use of Acid (Acid Attack)",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Causing permanent or partial damage, burns, maiming, disfigurement, or grievous hurt by throwing or administering acid (or attempting to do so). Strictly non-bailable; mandates woman police officer recording and free immediate medical treatment.",
+    "punishment": "Imprisonment not less than 10 years, extending to imprisonment for life, and fine payable to victim",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["acid attack", "threw acid", "acid burn", "corrosive substance", "chemical attack", "threatened to throw acid", "face burnt acid", "disfigured acid", "acid thrown"],
+    "examples": [
+      "Man threw acid on a woman outside her college gate causing severe facial burns",
+      "Emergency complaint of an acid attack and chemical burn injury"
+    ]
+  },
+  {
+    "id": "BNS_137_138",
+    "code": "BNS Sec. 137–138",
+    "legacy_ipc": "IPC Sec. 363",
+    "title": "Kidnapping and Abduction",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Taking or enticing a minor away from lawful guardianship without consent (kidnapping), or using force/deceit to compel any person to go from any place (abduction). Highest urgency Zero FIR offence.",
+    "punishment": "Imprisonment up to 7 years and fine (up to life/death if kidnapping for ransom)",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["kidnapping", "kidnapped", "abduction", "abducted", "missing child", "child taken away", "pulled into van", "forced into car", "snatched child", "minor missing", "eloped minor", "taken forcefully", "missing boy", "missing girl"],
+    "examples": [
+      "My 9-year-old son was kidnapped while walking home from school by men in a white van",
+      "Woman was forcibly pulled into a car and abducted outside the railway station"
+    ]
+  },
+  {
+    "id": "BNS_106",
+    "code": "BNS Sec. 106",
+    "legacy_ipc": "IPC Sec. 304A",
+    "title": "Causing Death by Negligence / Hit-and-Run",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Causing death by a rash or negligent act not amounting to culpable homicide, including reckless driving. BNS Sec. 106(2) specifically creates an enhanced penalty for hit-and-run drivers who flee without reporting the accident to police or a magistrate.",
+    "punishment": "Sec. 106(1): up to 5 years and fine; Sec. 106(2) hit-and-run: up to 10 years and fine",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["hit and run", "hit-and-run", "rash driving", "negligent driving", "road accident", "car ran over", "speeding truck", "drunk driving accident", "driver fled", "fatal accident", "knocked down pedestrian", "accident death", "bike hit", "reckless driver"],
+    "examples": [
+      "Speeding SUV struck a pedestrian at the crossing and the driver fled in a hit-and-run accident",
+      "Rash and negligent driving by a truck caused a fatal road accident near the highway toll"
+    ]
+  },
+  {
+    "id": "BNS_329_331",
+    "code": "BNS Sec. 329–331",
+    "legacy_ipc": "IPC Sec. 448 / 457",
+    "title": "Criminal Trespass, House-Trespass, and Lurking House-Breaking (Burglary)",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Entering or unlawfully remaining in another person's property or building to commit an offence, intimidate, insult, or annoy (Sec. 329), or breaking open locks/doors at night to commit theft or burglary (Sec. 331).",
+    "punishment": "House trespass: up to 1 year; Lurking house-breaking by night with intent to commit offence: up to 5–14 years and fine",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["trespass", "house trespass", "house breaking", "house-breaking", "burglary", "broke in", "entered illegally", "forced entry", "night burglary", "scaling wall", "land encroachment", "refused to leave property", "broke door lock", "shop break-in", "intruder in house"],
+    "examples": [
+      "Unknown intruders scaled the compound wall and broke into my house at night",
+      "Someone committed criminal house trespass by forcibly breaking the lock of my commercial property"
+    ]
+  },
+  {
+    "id": "BNS_356",
+    "code": "BNS Sec. 356",
+    "legacy_ipc": "IPC Sec. 499",
+    "title": "Defamation",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Making or publishing any false imputation concerning a person intending to harm, or knowing it will harm, their reputation via words, signs, social media posts, or visible representations.",
+    "punishment": "Simple imprisonment up to 2 years, or fine, or both, or community service",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["defamation", "defamed", "false allegation", "ruined reputation", "fake news post", "slander", "libel", "defamatory post", "character assassination", "whatsapp rumour", "false accusation online", "social media defamation"],
+    "examples": [
+      "Someone posted false defamatory allegations about my business on social media to ruin my reputation",
+      "Former employee circulated fabricated WhatsApp messages attacking my character"
+    ]
+  },
+  {
+    "id": "IT_ACT_66C_66D",
+    "code": "IT Act Sec. 66C / 66D",
+    "legacy_ipc": "IT Act 2000 (read with IPC Sec. 419 / 420)",
+    "title": "Identity Theft and Cheating by Personation Using Computer Resource",
+    "track": "BNSS_EFIR",
+    "kind": "offence",
+    "summary": "Fraudulently using another person's electronic signature, password, Aadhaar/PAN, or bank credentials (Sec. 66C), or cheating by impersonating someone online via phone, WhatsApp, email, or fake banking apps (Sec. 66D).",
+    "punishment": "Imprisonment up to 3 years and fine up to Rs. 1 lakh",
+    "cognizable": true,
+    "bailable": true,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["cybercrime", "cyber crime", "identity theft", "impersonation", "fake profile", "hacked account", "password stolen", "sim swap", "aadhaar misuse", "pan misuse", "otp phishing", "fake customer care", "bank impersonation", "online bank cheating", "upi fraud", "email spoofing", "deepfake scam", "digital arrest scam"],
+    "examples": [
+      "Scammer impersonated a bank manager online and used stolen OTP credentials to empty my account",
+      "Someone hacked my identity documents and created fake profiles to commit cybercrime"
+    ]
+  },
+  {
+    "id": "BNSS_173_1",
+    "code": "BNSS Sec. 173(1)",
+    "legacy_ipc": "CrPC Sec. 154(1)",
+    "title": "Zero FIR and Electronic Information (e-FIR)",
+    "track": "BNSS_EFIR",
+    "kind": "procedure",
+    "summary": "Mandates registration of information regarding a cognizable offence at ANY police station irrespective of territorial jurisdiction (Zero FIR), and permits submission orally or by electronic communication (e-FIR). Must be transferred to the jurisdictional station within 24 hours.",
+    "punishment": "Procedural Mandate — Officer liable to departmental action or Sec. 199 BNS for refusal",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["zero fir", "e-fir", "efir", "electronic information", "any police station", "jurisdiction", "register fir", "online fir", "police station complaint", "cognizable information"],
+    "examples": [
+      "Filing a Zero FIR irrespective of which police station area the incident happened in",
+      "Submitting an electronic FIR online to police under BNSS"
+    ]
+  },
+  {
+    "id": "BNSS_173_1_II",
+    "code": "BNSS Sec. 173(1)(ii)",
+    "legacy_ipc": "CrPC Sec. 154 (New BNSS provision)",
+    "title": "72-Hour Informant Signature Mandate for e-FIR",
+    "track": "BNSS_EFIR",
+    "kind": "procedure",
+    "summary": "Information given by electronic communication (e-FIR) shall be taken on record by the police officer upon being signed by the informant within three days (72 hours). Unsigned drafts lapse if the statutory window expires without signature.",
+    "punishment": "Procedural Mandate — Mandatory 72-hour signing window",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["72 hours", "72h signature", "efir signature", "three days signature", "sign fir", "draft unsigned", "aadhaar esign", "electronic signature", "signature window"],
+    "examples": [
+      "Confirming and digitally signing an e-FIR draft within 72 hours of submission",
+      "72-hour statutory window for informant signature on electronic complaint"
+    ]
+  },
+  {
+    "id": "BNSS_173_1_PROVISO",
+    "code": "BNSS Sec. 173(1) Proviso",
+    "legacy_ipc": "CrPC Sec. 154(1) Proviso",
+    "title": "Woman Police Officer Recording Mandate",
+    "track": "BNSS_EFIR",
+    "kind": "procedure",
+    "summary": "Where information is given by a woman alleging offences such as acid attack, outraging modesty, sexual harassment, voyeurism, stalking, insulting modesty, rape, or trafficking, such information MUST be recorded by a woman police officer or any woman officer.",
+    "punishment": "Procedural Safeguard — Mandatory woman officer recording and privacy protection",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["woman police officer", "female officer", "lady constable", "proviso", "victim privacy", "record statement woman", "sensitive offence woman"],
+    "examples": [
+      "Requesting a woman police officer to record the statement of a female survivor",
+      "Statutory safeguard requiring female officer for stalking, modesty, and sexual offences"
+    ]
+  },
+  {
+    "id": "BNSS_173_3",
+    "code": "BNSS Sec. 173(3)",
+    "legacy_ipc": "New BNSS provision (3 to <7 yr offences)",
+    "title": "14-Day DSP-Approved Preliminary Enquiry",
+    "track": "BNSS_EFIR",
+    "kind": "procedure",
+    "summary": "For cognizable offences punishable by 3 years or more but less than 7 years, the officer-in-charge may, with prior permission from an officer not below the rank of Deputy Superintendent of Police (DSP), conduct a preliminary enquiry within 14 days to ascertain whether a prima facie case exists.",
+    "punishment": "Procedural Gate — Requires written DSP approval; capped strictly at 14 days",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": true,
+    "woman_officer_required": false,
+    "keywords": ["preliminary enquiry", "14 days", "14d", "dsp approval", "dsp permission", "prima facie", "verify complaint", "3 to 7 years"],
+    "examples": [
+      "Requesting a 14-day DSP-approved preliminary enquiry before formal investigation in a cheating dispute",
+      "Determining prima facie case within 14 days under BNSS Section 173(3)"
+    ]
+  },
+  {
+    "id": "BNSS_173_4",
+    "code": "BNSS Sec. 173(4)",
+    "legacy_ipc": "CrPC Sec. 154(3)",
+    "title": "Escalation to Superintendent of Police on Refusal",
+    "track": "BNSS_EFIR",
+    "kind": "procedure",
+    "summary": "Any person aggrieved by a refusal on the part of an officer-in-charge (SHO) to record an FIR may send the substance of the information in writing/electronically to the Superintendent of Police (SP), who must investigate or direct investigation if satisfied.",
+    "punishment": "Procedural Remedy — Mandatory SP review & escalation upon SHO refusal",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["sp escalation", "superintendent of police", "sho refused", "police refused fir", "refusal to register", "escalate to sp", "senior police officer", "sp complaint"],
+    "examples": [
+      "Station House Officer refused to register my FIR so I am escalating the complaint to the Superintendent of Police",
+      "Filing written grievance with SP after police station refusal"
+    ]
+  },
+  {
+    "id": "POSH_2_N",
+    "code": "POSH Sec. 2(n)",
+    "legacy_ipc": "POSH Act 2013 (New statutory definition)",
+    "title": "Definition of Sexual Harassment at Workplace",
+    "track": "POSH",
+    "kind": "offence",
+    "summary": "Defines sexual harassment at the workplace as any unwelcome act or behaviour including physical contact and advances, demand or request for sexual favours, making sexually coloured remarks, showing pornography, or any other unwelcome physical, verbal, or non-verbal conduct of sexual nature. Covers quid pro quo and hostile work environment.",
+    "punishment": "Civil/Service action by ICC including apology, warning, withholding promotion, termination, and monetary compensation (plus criminal remedies if BNS attracted)",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["workplace harassment", "workplace sexual harassment", "posh", "office harassment", "manager harassed", "boss made advances", "unwelcome touch", "unwelcome sexual advances", "sexual advances", "sexual favours", "sexual favor", "sexual favours for promotion", "asked for favours", "quid pro quo", "hostile work environment", "colleague groped", "inappropriate messages at work", "supervisor misconduct", "hr complaint", "corporate harassment", "late night messages boss", "appraisal favour"],
+    "examples": [
+      "My manager at the office made unwelcome sexual advances and hinted at sexual favours for my promotion",
+      "A senior colleague created a hostile work environment with inappropriate touching and lewd remarks",
+      "Workplace sexual harassment complaint against supervisor demanding personal meetings after hours"
+    ]
+  },
+  {
+    "id": "POSH_9",
+    "code": "POSH Sec. 9",
+    "legacy_ipc": "POSH Act 2013",
+    "title": "Complaint of Sexual Harassment to Internal Complaints Committee (ICC)",
+    "track": "POSH",
+    "kind": "procedure",
+    "summary": "Allows an aggrieved woman to file a written complaint of sexual harassment at the workplace to the Internal Complaints Committee (ICC) or Local Committee within 3 months (90 days) of the incident (or last incident in a series), extendable by another 3 months for sufficient cause.",
+    "punishment": "Statutory Filing Right — 90-day limitation period; mandatory ICC notice to respondent within 7 working days",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["icc complaint", "internal complaints committee", "local committee", "posh complaint", "file posh", "90 days filing", "workplace complaint", "hr escalation", "written complaint workplace"],
+    "examples": [
+      "Filing a written sexual harassment complaint with the company Internal Complaints Committee",
+      "Reporting office harassment to ICC within the 90-day statutory period"
+    ]
+  },
+  {
+    "id": "POSH_11_4",
+    "code": "POSH Sec. 11(4)",
+    "legacy_ipc": "POSH Act 2013",
+    "title": "Inquiry Procedure and 90-Day Completion Cap",
+    "track": "POSH",
+    "kind": "procedure",
+    "summary": "Mandates that the Internal Committee or Local Committee inquiry into a workplace sexual harassment complaint must be conducted according to principles of natural justice with civil-court powers and MUST be completed strictly within 90 days.",
+    "punishment": "Statutory Inquiry Cap — 90 days from receipt of complaint; interim relief (transfer/leave) permitted under Sec. 12",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["posh inquiry", "90 day inquiry", "icc inquiry", "natural justice", "summon witness", "interim relief workplace", "transfer respondent", "workplace investigation"],
+    "examples": [
+      "ICC formal inquiry into workplace sexual harassment must finish within 90 days",
+      "Seeking interim transfer relief during a pending POSH inquiry"
+    ]
+  },
+  {
+    "id": "POSH_13",
+    "code": "POSH Sec. 13",
+    "legacy_ipc": "POSH Act 2013",
+    "title": "Inquiry Report (10 Days) and Employer Action (60 Days)",
+    "track": "POSH",
+    "kind": "procedure",
+    "summary": "On completion of inquiry, the ICC/LC must submit its findings report to the employer within 10 days. The employer or District Officer is statutorily bound to act upon the committee's recommendations within 60 days of receipt.",
+    "punishment": "Employer non-compliance punishable with fine up to Rs. 50,000 under Sec. 26 (doubled for repeat breach)",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["posh report", "inquiry report", "10 days report", "60 days employer action", "employer recommendation", "compensation deduction", "icc findings"],
+    "examples": [
+      "Employer failed to act on ICC inquiry report within the mandatory 60-day timeline",
+      "Submission of POSH inquiry findings report within 10 days"
+    ]
+  },
+  {
+    "id": "POSH_16",
+    "code": "POSH Sec. 16",
+    "legacy_ipc": "POSH Act 2013",
+    "title": "Prohibition of Publication and Confidentiality Guarantee",
+    "track": "POSH",
+    "kind": "procedure",
+    "summary": "Strictly prohibits publication, communication, or making known to the public, press, or media the contents of a POSH complaint, identity and addresses of the aggrieved woman, respondent, witnesses, conciliation info, or ICC recommendations.",
+    "punishment": "Statutory Confidentiality Breach — Penalty recoverable from person violating Sec. 16 per service rules",
+    "cognizable": false,
+    "bailable": true,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": true,
+    "keywords": ["posh confidentiality", "protect identity workplace", "no publication", "anonymous complaint privacy", "hr leaked name", "media ban posh", "redact identity"],
+    "examples": [
+      "Ensuring the complainant's name and workplace harassment details remain strictly confidential under POSH",
+      "Action against HR staff who revealed the identity of the woman who filed an ICC complaint"
+    ]
+  },
+  {
+    "id": "UGC_REG_3",
+    "code": "UGC Reg. 3",
+    "legacy_ipc": "UGC Anti-Ragging Regulations 2009",
+    "title": "What Constitutes Ragging",
+    "track": "RAGGING",
+    "kind": "offence",
+    "summary": "Defines ragging broadly to include any disorderly conduct by words spoken/written or acts which tease, treat with rudeness, intimidate, physically/psychologically harm, humiliate, force freshers to perform embarrassing tasks, strip, parade, extort money, or bully junior students on campus or in hostels.",
+    "punishment": "Mandatory expulsion/suspension + criminal FIR under applicable BNS offences (hurt, wrongful confinement, extortion, intimidation)",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["ragging", "hostel ragging", "anti-ragging", "seniors ragging", "freshers", "fresher", "senior students", "hostel", "campus bullying", "forced to strip", "parade naked", "humiliated freshers", "slapped junior", "college hostel abuse", "mess bullying", "dormitory", "forced introduction", "late night ragging", "warden ignored", "extorted money from juniors", "college seniors beating"],
+    "examples": [
+      "Senior students in the college hostel forced freshers to strip and parade during ragging last night",
+      "Hostel seniors beat up junior students in the dormitory and demanded money after mess hours",
+      "Repeated verbal humiliation and bullying of freshers by seniors inside the campus hostel"
+    ]
+  },
+  {
+    "id": "UGC_REG_6_3",
+    "code": "UGC Reg. 6.3",
+    "legacy_ipc": "UGC Anti-Ragging Regulations 2009",
+    "title": "Anti-Ragging Squad and Mandatory 24-Hour FIR",
+    "track": "RAGGING",
+    "kind": "procedure",
+    "summary": "Requires every higher educational institution to maintain an Anti-Ragging Committee and Squad conducting surprise hostel raids. Upon any prima facie incident of ragging, the institution MUST lodge an FIR with the police within 24 hours without fail.",
+    "punishment": "Strict 24-Hour FIR Mandate — Non-reporting by Head of Institution risks UGC grant withdrawal and disaffiliation",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["24 hour fir", "24h fir", "anti-ragging squad", "anti-ragging committee", "surprise raid hostel", "mandatory police fir", "ugc helpline", "warden failed to report"],
+    "examples": [
+      "Hostel ragging complaint requiring Anti-Ragging Squad probe and mandatory police FIR within 24 hours",
+      "Warden refused to report ragging to police despite the 24-hour UGC deadline"
+    ]
+  },
+  {
+    "id": "UGC_REG_7",
+    "code": "UGC Reg. 7",
+    "legacy_ipc": "UGC Anti-Ragging Regulations 2009",
+    "title": "Action to be Taken by Head of Institution",
+    "track": "RAGGING",
+    "kind": "procedure",
+    "summary": "Directs the Principal/Vice-Chancellor/Head of Institution, upon receipt of any ragging report, to immediately assess whether a penal offence is disclosed and forward a written report to the local police station within 24 hours while commencing Anti-Ragging Committee proceedings.",
+    "punishment": "Institutional accountability mandate; failure treated as abetment of ragging / regulatory breach",
+    "cognizable": true,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["head of institution", "principal inaction", "vice chancellor", "dean", "college administration", "police referral campus", "abetment of ragging", "institutional action"],
+    "examples": [
+      "College principal and dean must immediately refer the hostel ragging complaint to police within 24 hours",
+      "Complaint against institutional negligence in acting on ragging"
+    ]
+  },
+  {
+    "id": "UGC_REG_9",
+    "code": "UGC Reg. 9",
+    "legacy_ipc": "UGC Anti-Ragging Regulations 2009",
+    "title": "Administrative Punishments for Ragging",
+    "track": "RAGGING",
+    "kind": "procedure",
+    "summary": "Lists mandatory administrative punishments that the Anti-Ragging Committee may impose independently of criminal prosecution: suspension from classes, withholding scholarships/results, debarring from exams, suspension/expulsion from hostel, rustication, and cancellation of admission.",
+    "punishment": "Suspension, hostel expulsion, rustication (1–4 semesters), fine, or permanent expulsion with ragging noted on transfer certificate",
+    "cognizable": false,
+    "bailable": false,
+    "prelim_enquiry_eligible": false,
+    "woman_officer_required": false,
+    "keywords": ["rustication", "expulsion from hostel", "cancellation of admission", "withhold scholarship", "debar from exam", "ragging punishment", "anti-ragging committee penalty"],
+    "examples": [
+      "Seeking hostel expulsion and rustication of senior students found guilty of ragging",
+      "Administrative penalties including cancellation of admission for repeat ragging offenders"
+    ]
+  }
+]

@@ -10,14 +10,20 @@ defined in the statutory schema:
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from backend.vector_store import get_vector_store
+
+logger = logging.getLogger(__name__)
+
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent / "rules_config.json"
 TRACK_TIE_ORDER = ("POSH", "RAGGING", "BNSS_EFIR")
+HIGH_CONFIDENCE_MATCH_THRESHOLD = 0.55
 
 
 @dataclass(frozen=True)
@@ -32,6 +38,7 @@ class ClassificationResult:
     woman_officer_required: bool = False
     prelim_enquiry_eligible: bool = False
     scores: dict[str, float] = field(default_factory=dict)
+    matched_statute_details: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable dictionary representation."""
@@ -149,6 +156,34 @@ def classify_complaint(
     )
 
     applicable_sections = list(tracks_cfg[selected_track].get("sections", []))
+    matched_statute_details: list[dict[str, Any]] = []
+
+    if normalized:
+        try:
+            matches = get_vector_store().retrieve_sections(
+                normalized,
+                track_hint=selected_track,
+                top_k=3,
+            )
+            matched_statute_details = [asdict(m) for m in matches]
+
+            existing_lower = {s.lower() for s in applicable_sections}
+            for match in matches:
+                if match.legacy_ipc:
+                    citation = f"{match.code} — {match.title} (Legacy: {match.legacy_ipc})"
+                else:
+                    citation = f"{match.code} — {match.title}"
+                if citation.lower() not in existing_lower:
+                    applicable_sections.append(citation)
+                    existing_lower.add(citation.lower())
+
+                if match.score >= HIGH_CONFIDENCE_MATCH_THRESHOLD:
+                    if match.woman_officer_required:
+                        woman_officer_required = True
+                    if selected_track == "BNSS_EFIR" and match.prelim_enquiry_eligible:
+                        prelim_enquiry_eligible = True
+        except Exception as exc:
+            logger.warning("Legal vector retrieval skipped due to error: %s", exc)
 
     return ClassificationResult(
         statutory_track=selected_track,
@@ -159,4 +194,5 @@ def classify_complaint(
         woman_officer_required=woman_officer_required,
         prelim_enquiry_eligible=prelim_enquiry_eligible,
         scores={k: round(v, 4) for k, v in scores.items()},
+        matched_statute_details=matched_statute_details,
     )
