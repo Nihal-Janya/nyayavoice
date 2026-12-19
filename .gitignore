@@ -15,3 +15,9 @@ ov_cache/
 REVIEW_BUNDLE*.md
 .agents/
 skills-lock.json
+AGENTS.md
+docs/
+scripts/
+*.pptx
+*.docx
+*.pdf

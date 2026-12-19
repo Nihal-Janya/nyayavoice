@@ -1,4 +1,4 @@
-"""Pydantic DTOs and Enums for NyayaVoice statutory schema."""
+"""Pydantic DTOs and Enums for the NyayaVoice statutory schema."""
 
 from __future__ import annotations
 
